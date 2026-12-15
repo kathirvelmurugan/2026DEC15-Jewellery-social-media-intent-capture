@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omnichannel High-Intent Responder — Client Walkthrough</title>
+  <title>KJS Jewellers — Omnichannel High-Intent Capture</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -17,10 +17,6 @@
       --warning: #FFCC00;
       --success: #10B981;
       --error: #F43F5E;
-      --chart-1: #EF4444;
-      --chart-2: #EC4899;
-      --chart-3: #10B981;
-      --chart-4: #3B82F6;
     }
     body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     @keyframes pulseDot {
@@ -31,162 +27,116 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 md:p-6">
-  <div class="max-w-[1440px] mx-auto space-y-5">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-5 md:p-8">
+  <div class="max-w-[1320px] mx-auto space-y-6">
 
-    <!-- Header & Configurable Demo Controls -->
-    <header class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+    <!-- Clean Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
       <div class="space-y-1">
-        <div class="flex items-center gap-2.5">
-          <h1 class="text-lg font-semibold tracking-tight">Omnichannel High-Intent Responder — Live Walkthrough</h1>
-          <span id="liveBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/30">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="text-xl font-semibold tracking-tight">KJS Jewellers — High-Intent Enquiry Responder</h1>
+          <span id="liveBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/30">
             <span class="w-2 h-2 rounded-full bg-[var(--error)] live-dot"></span>
-            IG + YT Live Active
+            IG Live (Webhook) + YT Live (Channel Poll)
           </span>
         </div>
         <p class="text-xs text-[var(--muted-foreground)]">
-          Side-by-side demonstration: Why <strong>First-Come, First-Served</strong> loses serious buyers during Live streams, and how <strong>Intent-First Triage</strong> captures 100% of inquiries.
+          Focused view per channel • Basic FAQs (gold rate, address, timings) auto-reply in 0s • Serious buyers go straight to your team.
         </p>
       </div>
 
-      <!-- Configurable Demo Controls -->
+      <!-- Simple Controls -->
       <div class="flex flex-wrap items-center gap-3">
-        <!-- Mode Switcher -->
-        <div class="inline-flex rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-1 text-xs">
-          <button id="btnModeFifo" onclick="setMode('fifo')" class="px-3 py-1.5 rounded-md font-medium transition cursor-pointer">
+        <div class="inline-flex rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-1 text-xs">
+          <button id="btnModeFifo" onclick="setMode('fifo')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
             Before: First-Come, First-Served
           </button>
-          <button id="btnModeIntent" onclick="setMode('intent')" class="px-3 py-1.5 rounded-md font-medium transition cursor-pointer">
+          <button id="btnModeIntent" onclick="setMode('intent')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
             After: High-Intent AI Triage
           </button>
         </div>
 
-        <!-- Threshold Slider -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs">
-          <label for="thresholdSlider" class="text-[var(--muted-foreground)]">Escalation Threshold:</label>
-          <input id="thresholdSlider" type="range" min="50" max="90" step="5" value="75" oninput="updateThreshold(this.value)" class="w-24 accent-[var(--primary)] cursor-pointer" />
-          <span id="thresholdVal" class="font-mono font-semibold tabular-nums">75</span>
-        </div>
-
-        <!-- Live Broadcast Toggle -->
-        <button id="btnLiveToggle" onclick="toggleLive()" class="px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] transition cursor-pointer">
-          Live Stream: <span id="liveStateText" class="font-semibold text-[var(--success)]">ON</span>
-        </button>
-
-        <!-- Simulate Incoming Message -->
-        <button onclick="simulateBurst()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition cursor-pointer">
-          + Simulate Live Burst
-        </button>
-
-        <!-- Auto-Demo Tour -->
-        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-3 py-1.5 rounded-lg border border-[var(--primary)] text-[var(--primary)] text-xs font-medium hover:bg-[var(--primary)]/10 transition cursor-pointer">
+        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition cursor-pointer">
           ▶ Run Auto-Demo Tour
         </button>
       </div>
     </header>
 
-    <!-- Auto-Demo Narration Banner (visible during tour) -->
-    <div id="tourBanner" class="hidden bg-[var(--primary)]/10 border border-[var(--primary)]/40 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <!-- Tour Narration Banner -->
+    <div id="tourBanner" class="hidden bg-[var(--primary)]/15 border border-[var(--primary)]/40 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2.5">
-        <span id="tourStepBadge" class="px-2 py-0.5 rounded font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Step 1/4</span>
+        <span id="tourStepBadge" class="px-2.5 py-0.5 rounded font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Step 1/4</span>
         <span id="tourText" class="font-medium text-[var(--foreground)]"></span>
       </div>
       <button onclick="stopAutoTour()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Stop Tour</button>
     </div>
 
-    <!-- Impact Summary Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3.5">
-        <div class="text-xs text-[var(--muted-foreground)]">Total Incoming Inquiries</div>
-        <div id="statTotal" class="text-2xl font-bold tabular-nums mt-1">0</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Across 4 channels</div>
-      </div>
-      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3.5">
-        <div class="text-xs text-[var(--muted-foreground)]">Basic / FAQ Noise</div>
-        <div id="statBasic" class="text-2xl font-bold tabular-nums mt-1">0</div>
-        <div id="statBasicNote" class="text-xs mt-0.5"></div>
-      </div>
-      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3.5">
-        <div class="text-xs text-[var(--muted-foreground)]">High-Intent Buyers Detected</div>
-        <div id="statHigh" class="text-2xl font-bold tabular-nums mt-1 text-[var(--warning)]">0</div>
-        <div id="statHighNote" class="text-xs mt-0.5"></div>
-      </div>
-      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3.5">
-        <div class="text-xs text-[var(--muted-foreground)]">Leads Captured vs. Lost</div>
-        <div id="statOutcome" class="text-2xl font-bold tabular-nums mt-1">0</div>
-        <div id="statOutcomeNote" class="text-xs mt-0.5"></div>
-      </div>
-    </section>
-
-    <!-- Side-by-Side 4-Channel Comparison -->
-    <section class="space-y-2">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-semibold">1. Side-by-Side Channel Streams (Click any message to inspect)</h2>
-        <span id="modeBanner" class="text-xs px-2.5 py-1 rounded-md font-medium"></span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3" id="channelGrid">
+    <!-- Step 1: Channel Selector Tabs (One Media Focused at a Time) -->
+    <nav class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" id="channelTabs">
         <!-- Populated by JS -->
       </div>
-    </section>
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+        <span>Intent Threshold:</span>
+        <input id="thresholdSlider" type="range" min="50" max="90" step="5" value="75" oninput="updateThreshold(this.value)" class="w-24 accent-[var(--primary)] cursor-pointer" />
+        <span id="thresholdVal" class="font-mono font-semibold text-[var(--foreground)] tabular-nums">75</span>
+      </div>
+    </nav>
 
-    <!-- Bottom Split: High-Intent Priority Queue + Live Custom Tester -->
-    <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">
-      <!-- High-Intent Priority & Post-Live Follow-Up Queue -->
-      <div class="xl:col-span-7 bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+    <!-- Step 2: Focused 2-Column Workspace (Low Cognitive Load) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left (5 cols): Incoming Enquiries for the Selected Channel Only -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col gap-4">
+        <div class="border-b border-[var(--card-border)] pb-3 flex items-start justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold">2. High-Intent Priority & Post-Live Follow-Up Queue</h2>
-            <p class="text-xs text-[var(--muted-foreground)]" id="queueSubtitle"></p>
+            <h2 id="activeChannelTitle" class="text-base font-semibold"></h2>
+            <p id="activeChannelRule" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
           </div>
-          <span id="queueCountPill" class="text-xs px-2.5 py-0.5 rounded-full font-medium bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30">
-            0 Priority Leads
-          </span>
+          <span id="activeChannelCount" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--card-border)] tabular-nums"></span>
         </div>
-        <div id="priorityQueue" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+
+        <div id="enquiryList" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
           <!-- Populated by JS -->
         </div>
       </div>
 
-      <!-- Interactive Custom Inquiry Tester & Rule Inspector -->
-      <div class="xl:col-span-5 bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-3 flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="border-b border-[var(--card-border)] pb-2.5">
-            <h2 class="text-sm font-semibold">3. Test Any Client Scenario Live</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Type a sample customer message to watch how it gets scored and routed.</p>
-          </div>
+      <!-- Right (7 cols): Clear Side-by-Side Response & Action View -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between gap-5">
+        <div id="detailPanel" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <select id="customChannel" class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-[var(--primary)]">
-              <option value="youtube">YouTube Live / Comment</option>
-              <option value="instagram">Instagram Live / Reel</option>
-              <option value="whatsapp">WhatsApp Cloud API</option>
-              <option value="facebook">Facebook Messenger</option>
-            </select>
-            <input id="customSender" type="text" placeholder="Sender (e.g. @ravi_stores)" value="@ravi_stores" class="sm:col-span-2 bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-[var(--primary)]" />
+        <!-- Live Custom Message Tester -->
+        <div class="border-t border-[var(--card-border)] pt-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold">Test a Real Customer Question on This Channel</span>
+            <div class="flex gap-1.5 text-xs">
+              <button onclick="fillQuick('8 grams thalichain iruka mam?')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">8g Thalichain</button>
+              <button onclick="fillQuick('Today gold rate price mam?')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Gold Rate</button>
+            </div>
           </div>
-
           <div class="flex gap-2">
-            <input id="customMessage" type="text" placeholder="e.g. Need 40 units delivered to Chennai this week, share details" class="flex-1 bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[var(--primary)]" onkeydown="if(event.key==='Enter') sendCustomMessage()" />
-            <button onclick="sendCustomMessage()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition cursor-pointer">
-              Send
+            <input id="customMsgInput" type="text" placeholder="Type any jewellery enquiry (e.g. 6 pawn haram collections or shop address?)..." class="flex-1 bg-[var(--background)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[var(--primary)]" onkeydown="if(event.key==='Enter') testCustom()" />
+            <button onclick="testCustom()" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition cursor-pointer">
+              Test
             </button>
           </div>
-
-          <!-- Quick Test Chips -->
-          <div class="flex flex-wrap gap-1.5 text-xs">
-            <span class="text-[var(--muted-foreground)] py-1">Try:</span>
-            <button onclick="fillSample('youtube', 'Can your team connect for 50 units bulk order?')" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">YT Bulk Order</button>
-            <button onclick="fillSample('instagram', 'Price and delivery to Pune for 25 pcs?')" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">IG Live Buyer</button>
-            <button onclick="fillSample('facebook', 'What are your shop timings today?')" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">FB Basic FAQ</button>
-          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Selected Message Inspector -->
-        <div id="inspectorBox" class="mt-3 p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] space-y-2 text-xs">
-          <div class="font-semibold text-[var(--foreground)]">Inspector — Click any message or send a test</div>
-          <div class="text-[var(--muted-foreground)]">Shows exact API rule, score breakdown, and automated vs. human action.</div>
+    <!-- Step 3: Unified High-Intent Follow-Up Queue (Across All Channels) -->
+    <section class="bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h2 class="text-sm font-semibold">Unified High-Intent Follow-Up Queue (All Channels Combined)</h2>
+          <p id="queueSubtitle" class="text-xs text-[var(--muted-foreground)]"></p>
         </div>
+        <span id="queuePill" class="text-xs px-3 py-1 rounded-full font-medium"></span>
+      </div>
+      <div id="priorityQueue" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Populated by JS -->
       </div>
     </section>
 
@@ -194,457 +144,247 @@
 
   <script>
     const CHANNELS = {
-      youtube: {
-        id: 'youtube',
-        name: 'YouTube Live & Comments',
-        ingestion: 'Scheduled Poll (commentThreads / liveChat)',
-        windowRule: 'No native DM inbox — public reply + wa.me handoff',
-        quotaRule: '10,000 daily quota units',
-        accent: 'var(--chart-1)'
+      whatsapp: {
+        id: 'whatsapp',
+        label: 'WhatsApp',
+        rule: 'Real-Time Webhook (0s) • 24h free-form service window',
+        howDetected: 'WhatsApp Cloud API Webhook'
       },
       instagram: {
         id: 'instagram',
-        name: 'Instagram Live & Reels',
-        ingestion: 'Real-Time Webhook (0s)',
-        windowRule: 'Live DM while live • 7-Day 1-Reply DM on comments',
-        quotaRule: '750 replies/hr cap',
-        accent: 'var(--chart-2)'
+        label: 'Instagram (Live / Reels / DM)',
+        rule: 'IG Graph API Webhook (0s) • 1 Private DM per comment + WhatsApp number capture',
+        howDetected: 'Instagram Comment & DM Webhook'
       },
-      whatsapp: {
-        id: 'whatsapp',
-        name: 'WhatsApp Cloud API',
-        ingestion: 'Real-Time Webhook (0s)',
-        windowRule: '24h free-form service window',
-        quotaRule: 'Paced per-sec rate queue',
-        accent: 'var(--chart-3)'
+      youtube: {
+        id: 'youtube',
+        label: 'YouTube (Live / Comments)',
+        rule: 'Channel Poll (liveChatMessages / commentThreads) • No native DM → redirects to WhatsApp 9042716916',
+        howDetected: 'YouTube Data API v3 Channel Poll'
       },
       facebook: {
         id: 'facebook',
-        name: 'Facebook Messenger & Page',
-        ingestion: 'Real-Time Webhook (0s)',
-        windowRule: '24h Messenger window',
-        quotaRule: 'Standard Graph API limits',
-        accent: 'var(--chart-4)'
+        label: 'Facebook (Comments / DM)',
+        rule: 'FB Graph API Webhook (0s) • 24h Messenger window + Private DM on comments',
+        howDetected: 'Facebook Page Webhook'
       }
     };
 
     let state = {
+      activeChannel: 'whatsapp',
       mode: 'intent', // 'fifo' | 'intent'
       threshold: 75,
-      liveActive: true,
-      selectedId: null,
-      messages: [
-        // YouTube
-        { id: 'm1', channel: 'youtube', sender: 'Vikram M.', text: 'Nice stream! Audio is clear 👍', score: 12, time: '11:31', fifoStatus: 'replied', takeover: false },
-        { id: 'm2', channel: 'youtube', sender: 'Suresh Tech', text: 'Can your team connect with me regarding a bulk requirement of 30 units?', score: 86, time: '11:32', fifoStatus: 'buried', takeover: false },
-        { id: 'm3', channel: 'youtube', sender: 'Deepak K.', text: 'Where is your showroom located?', score: 28, time: '11:33', fifoStatus: 'replied', takeover: false },
-        // Instagram
-        { id: 'm4', channel: 'instagram', sender: '@meera_daily', text: 'Love this color!! 🔥', score: 10, time: '11:31', fifoStatus: 'replied', takeover: false },
-        { id: 'm5', channel: 'instagram', sender: '@prakash_retail', text: 'Want to book 20 units shown on stream right now, how to proceed?', score: 92, time: '11:32', fifoStatus: 'lost_live', takeover: false },
-        { id: 'm6', channel: 'instagram', sender: '@karthik_ventures', text: 'Details and bulk order info please!', score: 88, time: '11:33', fifoStatus: 'buried', takeover: false },
-        // WhatsApp
-        { id: 'm7', channel: 'whatsapp', sender: '+91 98427 XXXXX', text: 'Hi, need details and availability for 50 units delivered to Bengaluru this week.', score: 94, time: '11:30', fifoStatus: 'delayed', takeover: false },
-        { id: 'm8', channel: 'whatsapp', sender: '+91 99102 XXXXX', text: 'Are you open on Sunday?', score: 20, time: '11:33', fifoStatus: 'replied', takeover: false },
+      selectedId: 'w2',
+      enquiries: [
+        // WhatsApp (Real KJS Jewellers questions & replies)
+        {
+          id: 'w1', channel: 'whatsapp', customer: 'Customer #1', time: '11:30',
+          question: 'Today gold rate price mam?',
+          category: 'FAQ / Auto-Resolved', score: 25,
+          reply: 'Hi Good morning mam. Today 1 gram gold rate is ₹12,695.',
+          why: 'Routine daily rate check — answered in 0s automatically so staff stay free.'
+        },
+        {
+          id: 'w2', channel: 'whatsapp', customer: 'Engagement Buyer', time: '11:31',
+          question: '8 Grams thalichain iruka mam?',
+          category: 'High-Intent Buyer', score: 92,
+          reply: 'Yes available mam. This is Vanitha from KJS Jewellers — may I know your name and place?',
+          why: 'Specific 8g product inquiry — acknowledged immediately & queued for KJS sales follow-up.'
+        },
+        {
+          id: 'w3', channel: 'whatsapp', customer: 'Haram Buyer', time: '11:32',
+          question: '6 to 7 pawn range haram collections please send me',
+          category: 'High-Intent Buyer', score: 95,
+          reply: 'Okay mam, I will check and send you the available 6–7 pawn haram collections mam.',
+          why: 'High-value 6–7 pawn haram inquiry — escalated to top of Priority Queue.'
+        },
+        {
+          id: 'w4', channel: 'whatsapp', customer: 'Scheme Enquiry', time: '11:33',
+          question: 'For the scheme starting shall we have to visit the branch or in website is possible? Because we are in Bangalore.',
+          category: 'High-Intent Buyer', score: 86,
+          reply: 'No issues mam, you can start the monthly gold/diamond savings scheme online itself.',
+          why: 'Outstation (Bangalore) customer ready to join savings scheme — captured for onboarding.'
+        },
+        {
+          id: 'w5', channel: 'whatsapp', customer: 'Walk-in / FAQ', time: '11:34',
+          question: 'May I know the shop Address?',
+          category: 'FAQ / Auto-Resolved', score: 18,
+          reply: 'New Bus Stand, Swarnapuri showroom in Salem - 4.',
+          why: 'Standard address query — resolved automatically in 0s.'
+        },
+        {
+          id: 'w6', channel: 'whatsapp', customer: 'Job Seeker', time: '11:35',
+          question: 'Any job vacancy iruka sir?',
+          category: 'Non-Lead (HR)', score: 10,
+          reply: 'Yes, thanks for your interest. You can attend the interview (11 AM – 4 PM) with your updated resume & passport photo at KJS Jewellers Pvt Ltd, Swarnapuri, Salem - 4.',
+          why: 'HR/job enquiry — answered politely with interview details without cluttering sales queue.'
+        },
+
+        // Instagram (Real KJS Jewellers Comments & DM)
+        {
+          id: 'i1', channel: 'instagram', customer: '@reel_viewer_01', time: '11:31',
+          question: '1 gram chains available? Weight & wastage evlo?',
+          category: 'High-Intent Buyer', score: 88,
+          reply: 'Public Comment: "Yes available, kindly check your DM." → Private DM: "Hi, this is Tharani from KJS Jewellery. Can I get your WhatsApp number so I can send product details & clear photos?"',
+          why: 'IG allows 1 Private DM per comment — captures WhatsApp number before comment gets buried.'
+        },
+        {
+          id: 'i2', channel: 'instagram', customer: '@diamond_buyer', time: '11:32',
+          question: 'Give details about your diamond second stud — send it through Instagram.',
+          category: 'High-Intent Buyer', score: 91,
+          reply: 'Sure mam. Instagram may reduce the image quality, so for better clarity could you please share your WhatsApp number? I\'ll send the images there and won\'t disturb you with calls, mam.',
+          why: 'High-intent diamond stud buyer — smoothly transitions from IG DM to WhatsApp for HD photos.'
+        },
+        {
+          id: 'i3', channel: 'instagram', customer: '@silver_shopper', time: '11:33',
+          question: 'Silver gold plated necklace and thalikodi available!',
+          category: 'High-Intent Buyer', score: 84,
+          reply: 'Hi yes available mam/sir. This is Tharani from KJS Jewellery — can I get your WhatsApp number so I can send the product details?',
+          why: 'Product availability check during Live/Reel — logged in Post-Live Queue.'
+        },
+        {
+          id: 'i4', channel: 'instagram', customer: '@local_visitor', time: '11:34',
+          question: 'Shop address please',
+          category: 'FAQ / Auto-Resolved', score: 15,
+          reply: 'Our shop is located in Tamil Nadu, Salem, New Bus Stand, Swarnapuri.',
+          why: 'Basic address comment — answered instantly without manual effort.'
+        },
+
+        // YouTube (Real KJS Jewellers Live / Video Comments)
+        {
+          id: 'y1', channel: 'youtube', customer: 'Suresh R. (YT Live)', time: '11:31',
+          question: 'Weight, price details and scheme details for this necklace?',
+          category: 'High-Intent Buyer', score: 89,
+          reply: 'Hello mam/sir. Thank you for your interest in our product. Can you please connect with us on WhatsApp at 9042716916 for required details?',
+          why: 'YouTube has no native DM inbox — posts compliant public reply with KJS WhatsApp (9042716916) handoff & logs lead.'
+        },
+        {
+          id: 'y2', channel: 'youtube', customer: 'Priya V.', time: '11:33',
+          question: 'Please show a video of the next bridal haram product.',
+          category: 'High-Intent Buyer', score: 80,
+          reply: 'Sure mam. Thank you for your interest in our product. Can you please connect with us on WhatsApp at 9042716916 for required details?',
+          why: 'Product video request — captured so KJS team can share video directly on WhatsApp.'
+        },
+        {
+          id: 'y3', channel: 'youtube', customer: 'Arun K.', time: '11:34',
+          question: 'Location?',
+          category: 'FAQ / Auto-Resolved', score: 20,
+          reply: 'Our showroom is at New Bus Stand, Swarnapuri, Salem - 4, Tamil Nadu.',
+          why: 'Basic location query — answered immediately.'
+        },
+
         // Facebook
-        { id: 'm9', channel: 'facebook', sender: 'Anitha R.', text: 'What are your working hours and branch location?', score: 22, time: '11:31', fifoStatus: 'replied', takeover: false },
-        { id: 'm10', channel: 'facebook', sender: 'Rohan Traders', text: 'Need distributor pricing & MOQ for 100 pcs this month.', score: 89, time: '11:34', fifoStatus: 'buried', takeover: false }
-      ]
+        {
+          id: 'f1', channel: 'facebook', customer: 'Anitha M.', time: '11:32',
+          question: 'EMI option available? Can you send the catalogue?',
+          category: 'High-Intent Buyer', score: 85,
+          reply: 'Hi, no EMI sir/mam, but Gold Savings Scheme is available. This is Tharani from KJS Jewellers — kindly share your WhatsApp number so I can send the catalogue.',
+          why: 'Catalogue + payment query — converted into a WhatsApp lead.'
+        },
+        {
+          id: 'f2', channel: 'facebook', customer: 'Karthik S.', time: '11:34',
+          question: 'Is it 22kt gold with 916?',
+          category: 'FAQ / Auto-Resolved', score: 30,
+          reply: 'Yes, ma\'am. It\'s 22KT gold with 916 HUID hallmark available.',
+          why: 'Standard purity verification — auto-answered in 0s.'
+        }
+      ].map(e => ({ ...e, takeover: false }))
     };
 
-    function scoreMessage(text) {
-      const lower = text.toLowerCase();
-      let score = 20;
-      const highSignals = ['bulk', 'units', 'pcs', 'order', 'book', 'buy', 'deliver', 'delivery', 'connect', 'requirement', 'distributor', 'moq', 'quote', 'this week', 'right now', 'urgent', 'deal'];
-      const mediumSignals = ['details', 'price', 'cost', 'availability', 'stock', 'shipping'];
-      const lowSignals = ['timing', 'hours', 'open', 'location', 'address', 'nice', 'good', 'hello', 'hi'];
-
-      highSignals.forEach(k => { if (lower.includes(k)) score += 22; });
-      mediumSignals.forEach(k => { if (lower.includes(k)) score += 12; });
-      if (/\d+/.test(lower)) score += 15;
-      lowSignals.forEach(k => { if (lower.includes(k) && score < 45) score -= 5; });
-
-      return Math.max(5, Math.min(98, score));
+    function selectChannel(chId) {
+      state.activeChannel = chId;
+      const first = state.enquiries.find(e => e.channel === chId);
+      if (first) state.selectedId = first.id;
+      render();
     }
 
-    function getAutoReply(msg) {
-      const isHigh = msg.score >= state.threshold;
-      if (!isHigh) {
-        return 'Auto-FAQ Reply: "We are open Mon–Sat, 9:30 AM – 7:30 PM (Bengaluru & Chennai hubs). Happy to help!"';
-      }
-      if (msg.channel === 'youtube') {
-        return 'Public Reply: "Thanks! Please message us directly on WhatsApp (wa.me/919800000000) with ref #YT-LIVE — our team has also logged your request."';
-      }
-      if (msg.channel === 'instagram') {
-        return state.liveActive
-          ? 'Live Private DM Sent + Public Reply: "Sent booking details to your DM — check Message Requests!" (Logged to Post-Live Queue)'
-          : '1 Private Reply DM via comment_id + Public "Check DM" reply';
-      }
-      if (msg.channel === 'whatsapp') {
-        return '24h Window Reply: "Thanks for reaching out! Checking stock & dispatch timelines for your quantity now. Connecting a specialist."';
-      }
-      return '24h Messenger Reply: "Got your bulk inquiry! A team specialist is reviewing your quantity and will follow up shortly."';
+    function selectEnquiry(id) {
+      state.selectedId = id;
+      render();
     }
 
     function setMode(mode) {
       state.mode = mode;
-      let tourTimer = null;
-    let tourStep = 0;
-
-    function toggleAutoTour() {
-      if (tourTimer) {
-        stopAutoTour();
-      } else {
-        startAutoTour();
-      }
-    }
-
-    function stopAutoTour() {
-      if (tourTimer) clearInterval(tourTimer);
-      tourTimer = null;
-      document.getElementById('tourBanner').classList.add('hidden');
-      document.getElementById('btnAutoTour').textContent = '▶ Run Auto-Demo Tour';
-    }
-
-    function runTourStage(step) {
-      const banner = document.getElementById('tourBanner');
-      const badge = document.getElementById('tourStepBadge');
-      const text = document.getElementById('tourText');
-      banner.classList.remove('hidden');
-
-      if (step === 0) {
-        badge.textContent = 'Step 1/4 • The Problem';
-        text.textContent = 'In First-Come, First-Served mode, agents answer basic comments first — high-intent buyers on YouTube & IG Live get buried or lost.';
-        state.mode = 'fifo';
-        state.selectedId = 'm5';
-      } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Auto-Triage';
-        text.textContent = 'Switching to High-Intent AI Triage: basic FAQs ("shop hours", "nice stream") are auto-answered in 0s across all 4 channels.';
-        state.mode = 'intent';
-        state.selectedId = 'm9';
-      } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • Lead Capture';
-        text.textContent = 'High-intent buyers (Score ≥ 75) are isolated into the Priority Queue — YouTube gets a wa.me handoff link, IG Live gets a Private DM.';
-        state.mode = 'intent';
-        state.selectedId = 'm2';
-      } else if (step === 3) {
-        badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'Your team clicks "Human Takeover" on a hot lead — AI immediately pauses so your closer handles the deal without bot interference.';
-        state.mode = 'intent';
-        const hot = state.messages.find(m => m.id === 'm5');
-        if (hot) { hot.takeover = true; state.selectedId = hot.id; }
-      }
       render();
-    }
-
-    function startAutoTour() {
-      tourStep = 0;
-      document.getElementById('btnAutoTour').textContent = '■ Stop Auto-Demo';
-      runTourStage(tourStep);
-      tourTimer = setInterval(() => {
-        tourStep = (tourStep + 1) % 4;
-        runTourStage(tourStep);
-      }, 5000);
-    }
-
-    render();
     }
 
     function updateThreshold(val) {
       state.threshold = Number(val);
       document.getElementById('thresholdVal').textContent = val;
-      let tourTimer = null;
-    let tourStep = 0;
-
-    function toggleAutoTour() {
-      if (tourTimer) {
-        stopAutoTour();
-      } else {
-        startAutoTour();
-      }
-    }
-
-    function stopAutoTour() {
-      if (tourTimer) clearInterval(tourTimer);
-      tourTimer = null;
-      document.getElementById('tourBanner').classList.add('hidden');
-      document.getElementById('btnAutoTour').textContent = '▶ Run Auto-Demo Tour';
-    }
-
-    function runTourStage(step) {
-      const banner = document.getElementById('tourBanner');
-      const badge = document.getElementById('tourStepBadge');
-      const text = document.getElementById('tourText');
-      banner.classList.remove('hidden');
-
-      if (step === 0) {
-        badge.textContent = 'Step 1/4 • The Problem';
-        text.textContent = 'In First-Come, First-Served mode, agents answer basic comments first — high-intent buyers on YouTube & IG Live get buried or lost.';
-        state.mode = 'fifo';
-        state.selectedId = 'm5';
-      } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Auto-Triage';
-        text.textContent = 'Switching to High-Intent AI Triage: basic FAQs ("shop hours", "nice stream") are auto-answered in 0s across all 4 channels.';
-        state.mode = 'intent';
-        state.selectedId = 'm9';
-      } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • Lead Capture';
-        text.textContent = 'High-intent buyers (Score ≥ 75) are isolated into the Priority Queue — YouTube gets a wa.me handoff link, IG Live gets a Private DM.';
-        state.mode = 'intent';
-        state.selectedId = 'm2';
-      } else if (step === 3) {
-        badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'Your team clicks "Human Takeover" on a hot lead — AI immediately pauses so your closer handles the deal without bot interference.';
-        state.mode = 'intent';
-        const hot = state.messages.find(m => m.id === 'm5');
-        if (hot) { hot.takeover = true; state.selectedId = hot.id; }
-      }
       render();
     }
 
-    function startAutoTour() {
-      tourStep = 0;
-      document.getElementById('btnAutoTour').textContent = '■ Stop Auto-Demo';
-      runTourStage(tourStep);
-      tourTimer = setInterval(() => {
-        tourStep = (tourStep + 1) % 4;
-        runTourStage(tourStep);
-      }, 5000);
-    }
-
-    render();
-    }
-
-    function toggleLive() {
-      state.liveActive = !state.liveActive;
-      let tourTimer = null;
-    let tourStep = 0;
-
-    function toggleAutoTour() {
-      if (tourTimer) {
-        stopAutoTour();
-      } else {
-        startAutoTour();
-      }
-    }
-
-    function stopAutoTour() {
-      if (tourTimer) clearInterval(tourTimer);
-      tourTimer = null;
-      document.getElementById('tourBanner').classList.add('hidden');
-      document.getElementById('btnAutoTour').textContent = '▶ Run Auto-Demo Tour';
-    }
-
-    function runTourStage(step) {
-      const banner = document.getElementById('tourBanner');
-      const badge = document.getElementById('tourStepBadge');
-      const text = document.getElementById('tourText');
-      banner.classList.remove('hidden');
-
-      if (step === 0) {
-        badge.textContent = 'Step 1/4 • The Problem';
-        text.textContent = 'In First-Come, First-Served mode, agents answer basic comments first — high-intent buyers on YouTube & IG Live get buried or lost.';
-        state.mode = 'fifo';
-        state.selectedId = 'm5';
-      } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Auto-Triage';
-        text.textContent = 'Switching to High-Intent AI Triage: basic FAQs ("shop hours", "nice stream") are auto-answered in 0s across all 4 channels.';
-        state.mode = 'intent';
-        state.selectedId = 'm9';
-      } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • Lead Capture';
-        text.textContent = 'High-intent buyers (Score ≥ 75) are isolated into the Priority Queue — YouTube gets a wa.me handoff link, IG Live gets a Private DM.';
-        state.mode = 'intent';
-        state.selectedId = 'm2';
-      } else if (step === 3) {
-        badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'Your team clicks "Human Takeover" on a hot lead — AI immediately pauses so your closer handles the deal without bot interference.';
-        state.mode = 'intent';
-        const hot = state.messages.find(m => m.id === 'm5');
-        if (hot) { hot.takeover = true; state.selectedId = hot.id; }
-      }
-      render();
-    }
-
-    function startAutoTour() {
-      tourStep = 0;
-      document.getElementById('btnAutoTour').textContent = '■ Stop Auto-Demo';
-      runTourStage(tourStep);
-      tourTimer = setInterval(() => {
-        tourStep = (tourStep + 1) % 4;
-        runTourStage(tourStep);
-      }, 5000);
-    }
-
-    render();
-    }
-
-    function toggleTakeover(id, e) {
-      if (e) e.stopPropagation();
-      const msg = state.messages.find(m => m.id === id);
-      if (msg) {
-        msg.takeover = !msg.takeover;
+    function toggleTakeover(id) {
+      const item = state.enquiries.find(e => e.id === id);
+      if (item) {
+        item.takeover = !item.takeover;
         state.selectedId = id;
-        let tourTimer = null;
-    let tourStep = 0;
-
-    function toggleAutoTour() {
-      if (tourTimer) {
-        stopAutoTour();
-      } else {
-        startAutoTour();
+        state.activeChannel = item.channel;
+        render();
       }
     }
 
-    function stopAutoTour() {
-      if (tourTimer) clearInterval(tourTimer);
-      tourTimer = null;
-      document.getElementById('tourBanner').classList.add('hidden');
-      document.getElementById('btnAutoTour').textContent = '▶ Run Auto-Demo Tour';
+    function fillQuick(text) {
+      document.getElementById('customMsgInput').value = text;
     }
 
-    function runTourStage(step) {
-      const banner = document.getElementById('tourBanner');
-      const badge = document.getElementById('tourStepBadge');
-      const text = document.getElementById('tourText');
-      banner.classList.remove('hidden');
+    function scoreText(text) {
+      const l = text.toLowerCase();
+      let s = 22;
+      ['thalichain', 'haram', 'chain', 'bracelet', 'diamond', 'stud', 'pawn', 'grams', 'gram', 'scheme', 'catalogue', 'book', 'order', 'wastage', 'making'].forEach(k => {
+        if (l.includes(k)) s += 20;
+      });
+      if (/\d+/.test(l)) s += 15;
+      if (l.includes('address') || l.includes('timing') || l.includes('rate') || l.includes('vacancy')) s = Math.min(s, 35);
+      return Math.max(10, Math.min(96, s));
+    }
 
-      if (step === 0) {
-        badge.textContent = 'Step 1/4 • The Problem';
-        text.textContent = 'In First-Come, First-Served mode, agents answer basic comments first — high-intent buyers on YouTube & IG Live get buried or lost.';
-        state.mode = 'fifo';
-        state.selectedId = 'm5';
-      } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Auto-Triage';
-        text.textContent = 'Switching to High-Intent AI Triage: basic FAQs ("shop hours", "nice stream") are auto-answered in 0s across all 4 channels.';
-        state.mode = 'intent';
-        state.selectedId = 'm9';
-      } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • Lead Capture';
-        text.textContent = 'High-intent buyers (Score ≥ 75) are isolated into the Priority Queue — YouTube gets a wa.me handoff link, IG Live gets a Private DM.';
-        state.mode = 'intent';
-        state.selectedId = 'm2';
-      } else if (step === 3) {
-        badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'Your team clicks "Human Takeover" on a hot lead — AI immediately pauses so your closer handles the deal without bot interference.';
-        state.mode = 'intent';
-        const hot = state.messages.find(m => m.id === 'm5');
-        if (hot) { hot.takeover = true; state.selectedId = hot.id; }
+    function testCustom() {
+      const input = document.getElementById('customMsgInput');
+      const q = input.value.trim();
+      if (!q) return;
+      const score = scoreText(q);
+      const isHigh = score >= state.threshold;
+      const ch = state.activeChannel;
+
+      let reply = 'Hi Good morning mam. Today 1 gram gold rate is ₹12,695 (Swarnapuri, Salem - 4).';
+      if (isHigh) {
+        if (ch === 'youtube') {
+          reply = 'Hello mam/sir. Thank you for your interest in our product. Can you please connect with us on WhatsApp at 9042716916 for required details?';
+        } else if (ch === 'instagram' || ch === 'facebook') {
+          reply = 'Yes available mam/sir! This is Tharani from KJS Jewellery — can I get your WhatsApp number so I can send clear product photos and details?';
+        } else {
+          reply = 'Yes available mam. This is Vanitha from KJS Jewellers — may I know your name, place, and preferred gram weight?';
+        }
       }
-      render();
-    }
 
-    function startAutoTour() {
-      tourStep = 0;
-      document.getElementById('btnAutoTour').textContent = '■ Stop Auto-Demo';
-      runTourStage(tourStep);
-      tourTimer = setInterval(() => {
-        tourStep = (tourStep + 1) % 4;
-        runTourStage(tourStep);
-      }, 5000);
-    }
-
-    render();
-      }
-    }
-
-    function selectMessage(id) {
-      state.selectedId = id;
-      let tourTimer = null;
-    let tourStep = 0;
-
-    function toggleAutoTour() {
-      if (tourTimer) {
-        stopAutoTour();
-      } else {
-        startAutoTour();
-      }
-    }
-
-    function stopAutoTour() {
-      if (tourTimer) clearInterval(tourTimer);
-      tourTimer = null;
-      document.getElementById('tourBanner').classList.add('hidden');
-      document.getElementById('btnAutoTour').textContent = '▶ Run Auto-Demo Tour';
-    }
-
-    function runTourStage(step) {
-      const banner = document.getElementById('tourBanner');
-      const badge = document.getElementById('tourStepBadge');
-      const text = document.getElementById('tourText');
-      banner.classList.remove('hidden');
-
-      if (step === 0) {
-        badge.textContent = 'Step 1/4 • The Problem';
-        text.textContent = 'In First-Come, First-Served mode, agents answer basic comments first — high-intent buyers on YouTube & IG Live get buried or lost.';
-        state.mode = 'fifo';
-        state.selectedId = 'm5';
-      } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Auto-Triage';
-        text.textContent = 'Switching to High-Intent AI Triage: basic FAQs ("shop hours", "nice stream") are auto-answered in 0s across all 4 channels.';
-        state.mode = 'intent';
-        state.selectedId = 'm9';
-      } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • Lead Capture';
-        text.textContent = 'High-intent buyers (Score ≥ 75) are isolated into the Priority Queue — YouTube gets a wa.me handoff link, IG Live gets a Private DM.';
-        state.mode = 'intent';
-        state.selectedId = 'm2';
-      } else if (step === 3) {
-        badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'Your team clicks "Human Takeover" on a hot lead — AI immediately pauses so your closer handles the deal without bot interference.';
-        state.mode = 'intent';
-        const hot = state.messages.find(m => m.id === 'm5');
-        if (hot) { hot.takeover = true; state.selectedId = hot.id; }
-      }
-      render();
-    }
-
-    function startAutoTour() {
-      tourStep = 0;
-      document.getElementById('btnAutoTour').textContent = '■ Stop Auto-Demo';
-      runTourStage(tourStep);
-      tourTimer = setInterval(() => {
-        tourStep = (tourStep + 1) % 4;
-        runTourStage(tourStep);
-      }, 5000);
-    }
-
-    render();
-    }
-
-    function fillSample(channel, text) {
-      document.getElementById('customChannel').value = channel;
-      document.getElementById('customMessage').value = text;
-    }
-
-    function sendCustomMessage() {
-      const channel = document.getElementById('customChannel').value;
-      const sender = document.getElementById('customSender').value.trim() || '@guest_user';
-      const text = document.getElementById('customMessage').value.trim();
-      if (!text) return;
-
-      const score = scoreMessage(text);
-      const newMsg = {
-        id: 'm' + (Date.now()),
-        channel,
-        sender,
-        text,
-        score,
+      const item = {
+        id: 'custom_' + Date.now(),
+        channel: ch,
+        customer: 'Live Test Customer',
         time: new Date().toTimeString().slice(0, 5),
-        fifoStatus: score >= state.threshold ? 'buried' : 'replied',
+        question: q,
+        category: isHigh ? 'High-Intent Buyer' : 'FAQ / Auto-Resolved',
+        score,
+        reply,
+        why: isHigh
+          ? 'Detected buying/product intent — captured into Priority Queue with KJS handoff.'
+          : 'Routine FAQ — answered automatically in 0s.',
         takeover: false
       };
-      state.messages.unshift(newMsg);
-      state.selectedId = newMsg.id;
-      document.getElementById('customMessage').value = '';
-      let tourTimer = null;
+      state.enquiries.unshift(item);
+      state.selectedId = item.id;
+      input.value = '';
+      render();
+    }
+
+    // Auto-Demo Tour
+    let tourTimer = null;
     let tourStep = 0;
 
     function toggleAutoTour() {
-      if (tourTimer) {
-        stopAutoTour();
-      } else {
-        startAutoTour();
-      }
+      if (tourTimer) stopAutoTour();
+      else startAutoTour();
     }
 
     function stopAutoTour() {
@@ -655,31 +395,34 @@
     }
 
     function runTourStage(step) {
-      const banner = document.getElementById('tourBanner');
+      document.getElementById('tourBanner').classList.remove('hidden');
       const badge = document.getElementById('tourStepBadge');
       const text = document.getElementById('tourText');
-      banner.classList.remove('hidden');
 
       if (step === 0) {
-        badge.textContent = 'Step 1/4 • The Problem';
-        text.textContent = 'In First-Come, First-Served mode, agents answer basic comments first — high-intent buyers on YouTube & IG Live get buried or lost.';
+        badge.textContent = 'Step 1/4 • Before (FIFO)';
+        text.textContent = 'In First-Come, First-Served mode, staff answer gold rate & address questions while high-intent 6–7 pawn haram & Live buyers wait or get lost.';
         state.mode = 'fifo';
-        state.selectedId = 'm5';
+        state.activeChannel = 'whatsapp';
+        state.selectedId = 'w3';
       } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Auto-Triage';
-        text.textContent = 'Switching to High-Intent AI Triage: basic FAQs ("shop hours", "nice stream") are auto-answered in 0s across all 4 channels.';
+        badge.textContent = 'Step 2/4 • Instagram Live & Reels';
+        text.textContent = 'On Instagram, AI replies to comments in 0s with a Private DM and asks for the customer\'s WhatsApp number for clear jewellery photos.';
         state.mode = 'intent';
-        state.selectedId = 'm9';
+        state.activeChannel = 'instagram';
+        state.selectedId = 'i2';
       } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • Lead Capture';
-        text.textContent = 'High-intent buyers (Score ≥ 75) are isolated into the Priority Queue — YouTube gets a wa.me handoff link, IG Live gets a Private DM.';
+        badge.textContent = 'Step 3/4 • YouTube Live & Comments';
+        text.textContent = 'YouTube has no native DM inbox — AI polls the channel, replies publicly with KJS WhatsApp (9042716916), and logs the buyer below.';
         state.mode = 'intent';
-        state.selectedId = 'm2';
+        state.activeChannel = 'youtube';
+        state.selectedId = 'y1';
       } else if (step === 3) {
         badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'Your team clicks "Human Takeover" on a hot lead — AI immediately pauses so your closer handles the deal without bot interference.';
+        text.textContent = 'When Vanitha or Tharani clicks "Human Takeover" on a hot lead, AI pauses immediately so your team closes the sale cleanly.';
         state.mode = 'intent';
-        const hot = state.messages.find(m => m.id === 'm5');
+        state.activeChannel = 'whatsapp';
+        const hot = state.enquiries.find(e => e.id === 'w2');
         if (hot) { hot.takeover = true; state.selectedId = hot.id; }
       }
       render();
@@ -687,354 +430,145 @@
 
     function startAutoTour() {
       tourStep = 0;
-      document.getElementById('btnAutoTour').textContent = '■ Stop Auto-Demo';
-      runTourStage(tourStep);
+      document.getElementById('btnAutoTour').textContent = '■ Stop Tour';
+      runTourStage(0);
       tourTimer = setInterval(() => {
         tourStep = (tourStep + 1) % 4;
         runTourStage(tourStep);
-      }, 5000);
-    }
-
-    render();
-    }
-
-    function simulateBurst() {
-      const samples = [
-        { channel: 'youtube', sender: 'Arun Kumar', text: 'Great demo! Keep it up' },
-        { channel: 'instagram', sender: '@nisha_boutique', text: 'Need 35 units for next week event, how to order?' },
-        { channel: 'youtube', sender: 'Metro Supplies', text: 'Can your sales team contact me for 60 units?' },
-        { channel: 'facebook', sender: 'Kiran P.', text: 'Do you have COD?' }
-      ];
-      samples.forEach((s, idx) => {
-        const score = scoreMessage(s.text);
-        state.messages.unshift({
-          id: 'burst_' + Date.now() + '_' + idx,
-          channel: s.channel,
-          sender: s.sender,
-          text: s.text,
-          score,
-          time: new Date().toTimeString().slice(0, 5),
-          fifoStatus: score >= state.threshold ? 'buried' : 'replied',
-          takeover: false
-        });
-      });
-      let tourTimer = null;
-    let tourStep = 0;
-
-    function toggleAutoTour() {
-      if (tourTimer) {
-        stopAutoTour();
-      } else {
-        startAutoTour();
-      }
-    }
-
-    function stopAutoTour() {
-      if (tourTimer) clearInterval(tourTimer);
-      tourTimer = null;
-      document.getElementById('tourBanner').classList.add('hidden');
-      document.getElementById('btnAutoTour').textContent = '▶ Run Auto-Demo Tour';
-    }
-
-    function runTourStage(step) {
-      const banner = document.getElementById('tourBanner');
-      const badge = document.getElementById('tourStepBadge');
-      const text = document.getElementById('tourText');
-      banner.classList.remove('hidden');
-
-      if (step === 0) {
-        badge.textContent = 'Step 1/4 • The Problem';
-        text.textContent = 'In First-Come, First-Served mode, agents answer basic comments first — high-intent buyers on YouTube & IG Live get buried or lost.';
-        state.mode = 'fifo';
-        state.selectedId = 'm5';
-      } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Auto-Triage';
-        text.textContent = 'Switching to High-Intent AI Triage: basic FAQs ("shop hours", "nice stream") are auto-answered in 0s across all 4 channels.';
-        state.mode = 'intent';
-        state.selectedId = 'm9';
-      } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • Lead Capture';
-        text.textContent = 'High-intent buyers (Score ≥ 75) are isolated into the Priority Queue — YouTube gets a wa.me handoff link, IG Live gets a Private DM.';
-        state.mode = 'intent';
-        state.selectedId = 'm2';
-      } else if (step === 3) {
-        badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'Your team clicks "Human Takeover" on a hot lead — AI immediately pauses so your closer handles the deal without bot interference.';
-        state.mode = 'intent';
-        const hot = state.messages.find(m => m.id === 'm5');
-        if (hot) { hot.takeover = true; state.selectedId = hot.id; }
-      }
-      render();
-    }
-
-    function startAutoTour() {
-      tourStep = 0;
-      document.getElementById('btnAutoTour').textContent = '■ Stop Auto-Demo';
-      runTourStage(tourStep);
-      tourTimer = setInterval(() => {
-        tourStep = (tourStep + 1) % 4;
-        runTourStage(tourStep);
-      }, 5000);
-    }
-
-    render();
+      }, 5500);
     }
 
     function render() {
       const isIntent = state.mode === 'intent';
 
-      // Mode buttons styling
-      const btnFifo = document.getElementById('btnModeFifo');
-      const btnIntent = document.getElementById('btnModeIntent');
-      btnFifo.className = `px-3 py-1.5 rounded-md font-medium transition cursor-pointer ${!isIntent ? 'bg-[var(--error)] text-white' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
-      btnIntent.className = `px-3 py-1.5 rounded-md font-medium transition cursor-pointer ${isIntent ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      // Mode buttons
+      document.getElementById('btnModeFifo').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${!isIntent ? 'bg-[var(--error)] text-white' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      document.getElementById('btnModeIntent').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${isIntent ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
 
-      // Live badge
-      const liveBadge = document.getElementById('liveBadge');
-      const liveStateText = document.getElementById('liveStateText');
-      if (state.liveActive) {
-        liveBadge.classList.remove('hidden');
-        liveStateText.textContent = 'ON';
-        liveStateText.className = 'font-semibold text-[var(--success)]';
-      } else {
-        liveBadge.classList.add('hidden');
-        liveStateText.textContent = 'ENDED (Post-Live)';
-        liveStateText.className = 'font-semibold text-[var(--warning)]';
-      }
+      // Channel Tabs
+      const tabsEl = document.getElementById('channelTabs');
+      tabsEl.innerHTML = Object.values(CHANNELS).map(ch => {
+        const items = state.enquiries.filter(e => e.channel === ch.id);
+        const highCount = items.filter(e => e.score >= state.threshold).length;
+        const active = state.activeChannel === ch.id;
+        return `
+          <button onclick="selectChannel('${ch.id}')" class="px-4 py-2 rounded-xl text-xs font-medium border transition cursor-pointer flex items-center gap-2 ${active ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--card-border)] hover:border-[var(--primary)]'}">
+            <span>${ch.label}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[11px] tabular-nums ${active ? 'bg-white/20 text-white' : 'bg-[var(--background)] text-[var(--warning)]'}">${highCount} hot</span>
+          </button>
+        `;
+      }).join('');
 
-      // Stats
-      const total = state.messages.length;
-      const highList = state.messages.filter(m => m.score >= state.threshold);
-      const basicList = state.messages.filter(m => m.score < state.threshold);
+      // Active Channel List
+      const ch = CHANNELS[state.activeChannel];
+      const list = state.enquiries.filter(e => e.channel === state.activeChannel);
+      document.getElementById('activeChannelTitle').textContent = ch.label;
+      document.getElementById('activeChannelRule').textContent = ch.rule;
+      document.getElementById('activeChannelCount').textContent = `${list.length} enquiries`;
 
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statBasic').textContent = basicList.length;
-      document.getElementById('statHigh').textContent = highList.length;
+      const listEl = document.getElementById('enquiryList');
+      listEl.innerHTML = list.map(e => {
+        const isHigh = e.score >= state.threshold;
+        const selected = state.selectedId === e.id;
+        let badge = '';
+        if (!isIntent) {
+          badge = isHigh
+            ? `<span class="px-2 py-0.5 rounded text-xs bg-[var(--error)]/15 text-[var(--error)]">Buried in Queue</span>`
+            : `<span class="px-2 py-0.5 rounded text-xs bg-[var(--background)] text-[var(--muted-foreground)]">Manual Reply</span>`;
+        } else if (e.takeover) {
+          badge = `<span class="px-2 py-0.5 rounded text-xs bg-[var(--error)]/15 text-[var(--error)]">AI PAUSED • Human</span>`;
+        } else if (isHigh) {
+          badge = `<span class="px-2 py-0.5 rounded text-xs bg-[var(--warning)]/15 text-[var(--warning)]">High-Intent (${e.score})</span>`;
+        } else {
+          badge = `<span class="px-2 py-0.5 rounded text-xs bg-[var(--success)]/15 text-[var(--success)]">Auto-FAQ (${e.score})</span>`;
+        }
 
-      if (isIntent) {
-        document.getElementById('statBasicNote').textContent = '100% auto-answered in 0s (zero team effort)';
-        document.getElementById('statBasicNote').className = 'text-xs mt-0.5 text-[var(--success)]';
-        document.getElementById('statHighNote').textContent = `Score ≥ ${state.threshold} isolated immediately`;
-        document.getElementById('statHighNote').className = 'text-xs mt-0.5 text-[var(--warning)]';
-        document.getElementById('statOutcome').textContent = `${highList.length} / ${highList.length} Saved`;
-        document.getElementById('statOutcome').className = 'text-2xl font-bold tabular-nums mt-1 text-[var(--success)]';
-        document.getElementById('statOutcomeNote').textContent = '0 leads lost • 100% response rate';
-        document.getElementById('statOutcomeNote').className = 'text-xs mt-0.5 text-[var(--success)]';
-
-        document.getElementById('modeBanner').textContent = 'HIGH-INTENT MODE: Basics auto-resolved • Serious buyers prioritized & preserved';
-        document.getElementById('modeBanner').className = 'text-xs px-2.5 py-1 rounded-md font-medium bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/30';
-        document.getElementById('queueSubtitle').textContent = 'Every high-intent buyer across all 4 platforms is isolated here — even after Live ends.';
-      } else {
-        const missedCount = highList.filter(m => m.fifoStatus === 'buried' || m.fifoStatus === 'lost_live').length;
-        document.getElementById('statBasicNote').textContent = 'Team wastes time replying manually first';
-        document.getElementById('statBasicNote').className = 'text-xs mt-0.5 text-[var(--error)]';
-        document.getElementById('statHighNote').textContent = 'Mixed inside raw comment & chat heap';
-        document.getElementById('statHighNote').className = 'text-xs mt-0.5 text-[var(--muted-foreground)]';
-        document.getElementById('statOutcome').textContent = `${missedCount} Lost / Buried`;
-        document.getElementById('statOutcome').className = 'text-2xl font-bold tabular-nums mt-1 text-[var(--error)]';
-        document.getElementById('statOutcomeNote').textContent = 'Missed during Live scroll & channel switching';
-        document.getElementById('statOutcomeNote').className = 'text-xs mt-0.5 text-[var(--error)]';
-
-        document.getElementById('modeBanner').textContent = 'FIRST-COME, FIRST-SERVED: Team stuck answering basics while high-intent leads get buried';
-        document.getElementById('modeBanner').className = 'text-xs px-2.5 py-1 rounded-md font-medium bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/30';
-        document.getElementById('queueSubtitle').textContent = 'In First-Come, First-Served mode, there is NO unified priority queue — leads stay buried in each app.';
-      }
-
-      // Render 4 Side-by-Side Channels
-      const grid = document.getElementById('channelGrid');
-      grid.innerHTML = '';
-
-      Object.values(CHANNELS).forEach(ch => {
-        const chMsgs = state.messages.filter(m => m.channel === ch.id);
-        const card = document.createElement('div');
-        card.className = 'bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3.5 flex flex-col gap-3 min-w-0';
-
-        const headerHtml = `
-          <div class="border-b border-[var(--card-border)] pb-2.5 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold truncate">${ch.name}</span>
-              <span class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] tabular-nums">${chMsgs.length}</span>
+        return `
+          <div onclick="selectEnquiry('${e.id}')" class="p-3.5 rounded-xl border ${selected ? 'border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'border-[var(--card-border)]'} bg-[var(--background)] space-y-2 cursor-pointer hover:border-[var(--primary)] transition">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold">${e.customer}</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums">${e.time}</span>
             </div>
-            <div class="text-xs text-[var(--muted-foreground)] leading-snug">
-              <div>• ${ch.ingestion}</div>
-              <div>• ${ch.windowRule}</div>
+            <p class="text-xs leading-relaxed">"${e.question}"</p>
+            <div>${badge}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Detail Panel
+      const sel = state.enquiries.find(e => e.id === state.selectedId) || list[0];
+      if (sel) {
+        const isHigh = sel.score >= state.threshold;
+        const selCh = CHANNELS[sel.channel];
+        document.getElementById('detailPanel').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)]">${selCh.howDetected}</div>
+              <div class="text-base font-semibold">${sel.customer}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-lg font-mono text-xs font-semibold ${isHigh ? 'bg-[var(--warning)]/15 text-[var(--warning)]' : 'bg-[var(--success)]/15 text-[var(--success)]'}">
+                Intent Score: ${sel.score}/100
+              </span>
+              ${isIntent && isHigh ? `
+                <button onclick="toggleTakeover('${sel.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition ${sel.takeover ? 'bg-[var(--error)] text-white' : 'bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)]'}">
+                  ${sel.takeover ? 'AI PAUSED (Takeover Active)' : 'Human Takeover'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Customer Asked:</div>
+            <div class="text-sm font-medium">"${sel.question}"</div>
+          </div>
+
+          <div class="p-4 rounded-xl border ${!isIntent ? 'border-[var(--error)]/40 bg-[var(--error)]/5' : (sel.takeover ? 'border-[var(--error)]/50 bg-[var(--error)]/10' : 'border-[var(--primary)]/40 bg-[var(--primary)]/10')} space-y-2">
+            <div class="text-xs font-semibold ${!isIntent ? 'text-[var(--error)]' : 'text-[var(--foreground)]'}">
+              ${!isIntent ? 'Before (First-Come, First-Served):' : (sel.takeover ? 'Human Agent Active (AI Paused):' : 'KJS Automated Reply (0s):')}
+            </div>
+            <div class="text-sm leading-relaxed">
+              ${!isIntent
+                ? (isHigh ? 'Waiting behind basic gold-rate & address questions — high risk of getting missed during Live.' : 'Staff manually types this basic reply, losing time for serious buyers.')
+                : (sel.takeover ? 'AI is paused. Vanitha / Tharani replies directly with live weight, wastage, and scheme details.' : `"${sel.reply}"`)}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]/60">
+              ${sel.why}
             </div>
           </div>
         `;
+      }
 
-        const msgsHtml = chMsgs.map(m => {
-          const isHigh = m.score >= state.threshold;
-          const isSelected = state.selectedId === m.id;
-          let badge = '';
-          let borderClass = 'border-[var(--card-border)]';
-
-          if (isIntent) {
-            if (m.takeover) {
-              badge = `<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--error)]/15 text-[var(--error)]">AI PAUSED • Human</span>`;
-              borderClass = 'border-[var(--error)]/50';
-            } else if (isHigh) {
-              badge = `<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--warning)]/15 text-[var(--warning)]">Intent ${m.score} • Escalated</span>`;
-              borderClass = 'border-[var(--warning)]/60';
-            } else {
-              badge = `<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--success)]/15 text-[var(--success)]">Auto-FAQ (${m.score})</span>`;
-            }
-          } else {
-            if (m.fifoStatus === 'lost_live') {
-              badge = `<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--error)]/15 text-[var(--error)]">LOST (Live Ended)</span>`;
-              borderClass = 'border-[var(--error)]/60';
-            } else if (m.fifoStatus === 'buried') {
-              badge = `<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--error)]/15 text-[var(--error)]">Buried in Heap</span>`;
-              borderClass = 'border-[var(--error)]/40';
-            } else if (m.fifoStatus === 'delayed') {
-              badge = `<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--warning)]/15 text-[var(--warning)]">Waiting in Queue</span>`;
-            } else {
-              badge = `<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--background)] text-[var(--muted-foreground)]">Manual Reply</span>`;
-            }
-          }
-
-          return `
-            <div onclick="selectMessage('${m.id}')" class="p-2.5 rounded-lg border ${borderClass} ${isSelected ? 'ring-2 ring-[var(--primary)]' : ''} bg-[var(--background)] space-y-1.5 cursor-pointer hover:border-[var(--primary)] transition">
-              <div class="flex items-center justify-between gap-1 text-xs">
-                <span class="font-medium truncate">${m.sender}</span>
-                <span class="text-[var(--muted-foreground)] tabular-nums">${m.time}</span>
-              </div>
-              <p class="text-xs text-[var(--foreground)] leading-relaxed">"${m.text}"</p>
-              <div class="flex items-center justify-between gap-1 pt-0.5">
-                ${badge}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        card.innerHTML = headerHtml + `<div class="space-y-2 max-h-[300px] overflow-y-auto pr-0.5">${msgsHtml}</div>`;
-        grid.appendChild(card);
-      });
-
-      // Render Priority Queue
+      // Unified High-Intent Queue
+      const highAll = state.enquiries.filter(e => e.score >= state.threshold).sort((a, b) => b.score - a.score);
       const queueEl = document.getElementById('priorityQueue');
-      const queuePill = document.getElementById('queueCountPill');
+      const queuePill = document.getElementById('queuePill');
 
       if (!isIntent) {
-        queuePill.textContent = 'Disabled in FIFO Mode';
-        queueEl.innerHTML = `
-          <div class="p-6 rounded-lg border border-dashed border-[var(--error)]/40 bg-[var(--error)]/5 text-center space-y-1.5">
-            <div class="text-sm font-medium text-[var(--error)]">No Central High-Intent Queue</div>
-            <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
-              In First-Come, First-Served mode, agents manually switch between YouTube, Instagram, WhatsApp, and Facebook. High-intent buyers (${highList.length}) are mixed with basic comments and get missed.
-            </p>
-          </div>
-        `;
+        document.getElementById('queueSubtitle').textContent = 'In First-Come, First-Served mode, there is NO unified priority list — leads stay buried inside each app.';
+        queuePill.textContent = `${highAll.length} Leads At Risk`;
+        queuePill.className = 'text-xs px-3 py-1 rounded-full font-medium bg-[var(--error)]/15 text-[var(--error)]';
+        queueEl.innerHTML = `<div class="md:col-span-2 p-4 rounded-xl border border-dashed border-[var(--error)]/40 text-xs text-[var(--muted-foreground)] text-center">Switch to <strong>After: High-Intent AI Triage</strong> to see all ${highAll.length} serious jewellery buyers isolated cleanly here.</div>`;
       } else {
-        const sortedHigh = [...highList].sort((a, b) => b.score - a.score);
-        queuePill.textContent = `${sortedHigh.length} Priority Leads`;
-        queueEl.innerHTML = sortedHigh.map(m => {
-          const ch = CHANNELS[m.channel];
-          const windowTag = m.channel === 'instagram'
-            ? (state.liveActive ? 'Live DM Sent • Post-Live Ready' : '7-Day Comment Window')
-            : m.channel === 'youtube'
-              ? 'Public wa.me Handoff Sent'
-              : '24h Window Active';
-
-          return `
-            <div onclick="selectMessage('${m.id}')" class="p-3 rounded-lg border ${m.takeover ? 'border-[var(--error)]/50' : 'border-[var(--warning)]/40'} bg-[var(--background)] flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:border-[var(--primary)] transition">
-              <div class="space-y-1 min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                  <span class="font-semibold">${m.sender}</span>
-                  <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)]">${ch.name}</span>
-                  <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[var(--warning)]/15 text-[var(--warning)]">Score ${m.score}/100</span>
-                  <span class="text-[var(--muted-foreground)]">• ${windowTag}</span>
-                </div>
-                <p class="text-xs text-[var(--foreground)] truncate">"${m.text}"</p>
+        document.getElementById('queueSubtitle').textContent = 'Every serious jewellery buyer across WhatsApp, Instagram, YouTube & Facebook lands here — zero missed enquiries.';
+        queuePill.textContent = `${highAll.length} Priority Buyers Captured`;
+        queuePill.className = 'text-xs px-3 py-1 rounded-full font-medium bg-[var(--warning)]/15 text-[var(--warning)]';
+        queueEl.innerHTML = highAll.map(e => `
+          <div onclick="state.activeChannel='${e.channel}'; state.selectedId='${e.id}'; render();" class="p-3.5 rounded-xl border ${e.takeover ? 'border-[var(--error)]/50' : 'border-[var(--warning)]/40'} bg-[var(--background)] flex items-center justify-between gap-3 cursor-pointer hover:border-[var(--primary)] transition">
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-semibold">${e.customer}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)]">${CHANNELS[e.channel].label.split(' ')[0]}</span>
+                <span class="font-mono font-semibold text-[var(--warning)]">Score ${e.score}</span>
               </div>
-              <button onclick="toggleTakeover('${m.id}', event)" class="px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${m.takeover ? 'bg-[var(--error)] text-white' : 'bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)]'}">
-                ${m.takeover ? 'AI PAUSED (Takeover Active)' : 'Human Takeover'}
-              </button>
+              <p class="text-xs truncate text-[var(--muted-foreground)]">"${e.question}"</p>
             </div>
-          `;
-        }).join('');
-      }
-
-      // Render Inspector Box
-      const selected = state.messages.find(m => m.id === state.selectedId) || state.messages[1];
-      if (selected) {
-        const ch = CHANNELS[selected.channel];
-        const isHigh = selected.score >= state.threshold;
-        const inspector = document.getElementById('inspectorBox');
-        inspector.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-semibold">${selected.sender} (${ch.name})</span>
-            <span class="font-mono font-semibold px-2 py-0.5 rounded ${isHigh ? 'bg-[var(--warning)]/15 text-[var(--warning)]' : 'bg-[var(--success)]/15 text-[var(--success)]'}">
-              Intent: ${selected.score}/100
-            </span>
+            <button onclick="event.stopPropagation(); toggleTakeover('${e.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 cursor-pointer ${e.takeover ? 'bg-[var(--error)] text-white' : 'bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)]'}">
+              ${e.takeover ? 'AI PAUSED' : 'Takeover'}
+            </button>
           </div>
-          <div class="text-[var(--muted-foreground)]">
-            <strong>Rule Enforced:</strong> ${ch.ingestion} • ${ch.windowRule} • ${ch.quotaRule}
-          </div>
-          <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)]">
-            <strong>${isIntent ? (selected.takeover ? 'Human Agent Active:' : 'Automated Action:') : 'FIFO Reality:'}</strong>
-            ${isIntent ? (selected.takeover ? 'AI is paused so the human agent can close the deal without bot interference.' : getAutoReply(selected)) : 'Waiting behind basic inquiries — high risk of being missed.'}
-          </div>
-        `;
+        `).join('');
       }
-    }
-
-    let tourTimer = null;
-    let tourStep = 0;
-
-    function toggleAutoTour() {
-      if (tourTimer) {
-        stopAutoTour();
-      } else {
-        startAutoTour();
-      }
-    }
-
-    function stopAutoTour() {
-      if (tourTimer) clearInterval(tourTimer);
-      tourTimer = null;
-      document.getElementById('tourBanner').classList.add('hidden');
-      document.getElementById('btnAutoTour').textContent = '▶ Run Auto-Demo Tour';
-    }
-
-    function runTourStage(step) {
-      const banner = document.getElementById('tourBanner');
-      const badge = document.getElementById('tourStepBadge');
-      const text = document.getElementById('tourText');
-      banner.classList.remove('hidden');
-
-      if (step === 0) {
-        badge.textContent = 'Step 1/4 • The Problem';
-        text.textContent = 'In First-Come, First-Served mode, agents answer basic comments first — high-intent buyers on YouTube & IG Live get buried or lost.';
-        state.mode = 'fifo';
-        state.selectedId = 'm5';
-      } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Auto-Triage';
-        text.textContent = 'Switching to High-Intent AI Triage: basic FAQs ("shop hours", "nice stream") are auto-answered in 0s across all 4 channels.';
-        state.mode = 'intent';
-        state.selectedId = 'm9';
-      } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • Lead Capture';
-        text.textContent = 'High-intent buyers (Score ≥ 75) are isolated into the Priority Queue — YouTube gets a wa.me handoff link, IG Live gets a Private DM.';
-        state.mode = 'intent';
-        state.selectedId = 'm2';
-      } else if (step === 3) {
-        badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'Your team clicks "Human Takeover" on a hot lead — AI immediately pauses so your closer handles the deal without bot interference.';
-        state.mode = 'intent';
-        const hot = state.messages.find(m => m.id === 'm5');
-        if (hot) { hot.takeover = true; state.selectedId = hot.id; }
-      }
-      render();
-    }
-
-    function startAutoTour() {
-      tourStep = 0;
-      document.getElementById('btnAutoTour').textContent = '■ Stop Auto-Demo';
-      runTourStage(tourStep);
-      tourTimer = setInterval(() => {
-        tourStep = (tourStep + 1) % 4;
-        runTourStage(tourStep);
-      }, 5000);
     }
 
     render();
