@@ -3,141 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KJS Jewellers — Omnichannel High-Intent Capture</title>
+  <title>KJS Jewellers — AI Social Intent Capture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --background: #07272D;
-      --card: #0D3840;
-      --card-border: #164E58;
-      --foreground: #E6F4F6;
-      --muted-foreground: #8FB8BF;
-      --primary: #009999;
-      --primary-foreground: #FFFFFF;
-      --warning: #FFCC00;
-      --success: #10B981;
-      --error: #F43F5E;
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% -5%, rgba(245, 196, 81, 0.10), transparent),
+        radial-gradient(ellipse 55% 40% at 85% 0%, rgba(52, 211, 153, 0.08), transparent);
     }
-    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
-    .live-dot { animation: pulseDot 1.4s ease-in-out infinite; }
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .live-dot { animation: pulseRing 1.5s ease-in-out infinite; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 9999px; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-5 md:p-8">
-  <div class="max-w-[1320px] mx-auto space-y-6">
+<body class="min-h-screen antialiased selection:bg-[#F5C451]/30 selection:text-white p-4 md:p-7">
+  <div class="max-w-[1340px] mx-auto space-y-5">
 
-    <!-- Clean Top Header -->
-    <header class="bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="flex flex-wrap items-center gap-3">
-          <h1 class="text-xl font-semibold tracking-tight">KJS Jewellers — High-Intent Enquiry Responder</h1>
-          <span id="liveBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/30">
-            <span class="w-2 h-2 rounded-full bg-[var(--error)] live-dot"></span>
-            IG Live (Webhook) + YT Live (Channel Poll)
-          </span>
+    <!-- Floating Pill Header -->
+    <header class="glass rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F5C451] to-[#C89328] flex items-center justify-center text-zinc-950 font-bold text-sm shadow-lg shadow-[#F5C451]/20">
+          KJS
         </div>
-        <p class="text-xs text-[var(--muted-foreground)]">
-          Focused view per channel • Basic FAQs (gold rate, address, timings) auto-reply in 0s • Serious buyers go straight to your team.
-        </p>
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-base md:text-lg font-semibold tracking-tight text-white">KJS Jewellers • Live Intent Capture</h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/10 text-rose-300 border border-rose-500/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 live-dot"></span>
+              IG Live (Webhook) + YT Live (Channel Poll)
+            </span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-0.5">
+            Zero-clutter triage: Basic FAQs auto-reply in <span class="text-emerald-400 font-mono">0s</span> • High-intent buyers lock into your priority queue.
+          </p>
+        </div>
       </div>
 
-      <!-- Simple Controls -->
-      <div class="flex flex-wrap items-center gap-3">
-        <div class="inline-flex rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-1 text-xs">
+      <!-- Segmented Mode + Auto Tour -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-xl bg-zinc-900/90 border border-white/10 p-1 text-xs">
           <button id="btnModeFifo" onclick="setMode('fifo')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
-            Before: First-Come, First-Served
+            Before: First-Come
           </button>
           <button id="btnModeIntent" onclick="setMode('intent')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
-            After: High-Intent AI Triage
+            After: AI Triage
           </button>
         </div>
 
-        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition cursor-pointer">
-          ▶ Run Auto-Demo Tour
+        <button id="btnAutoTour" onclick="toggleAutoTour()" class="px-4 py-2 rounded-xl bg-[#F5C451] text-zinc-950 text-xs font-semibold hover:brightness-105 transition cursor-pointer shadow-md shadow-[#F5C451]/15">
+          ▶ Auto-Demo Tour
         </button>
       </div>
     </header>
 
-    <!-- Tour Narration Banner -->
-    <div id="tourBanner" class="hidden bg-[var(--primary)]/15 border border-[var(--primary)]/40 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <!-- Tour Narration Strip -->
+    <div id="tourBanner" class="hidden rounded-xl bg-[#F5C451]/10 border border-[#F5C451]/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2.5">
-        <span id="tourStepBadge" class="px-2.5 py-0.5 rounded font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Step 1/4</span>
-        <span id="tourText" class="font-medium text-[var(--foreground)]"></span>
+        <span id="tourStepBadge" class="px-2 py-0.5 rounded-md font-semibold bg-[#F5C451] text-zinc-950">Step 1/4</span>
+        <span id="tourText" class="text-zinc-100 font-medium"></span>
       </div>
-      <button onclick="stopAutoTour()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Stop Tour</button>
+      <button onclick="stopAutoTour()" class="text-zinc-400 hover:text-white underline cursor-pointer">Stop</button>
     </div>
 
-    <!-- Step 1: Channel Selector Tabs (One Media Focused at a Time) -->
-    <nav class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap gap-2" id="channelTabs">
-        <!-- Populated by JS -->
-      </div>
-      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-        <span>Intent Threshold:</span>
-        <input id="thresholdSlider" type="range" min="50" max="90" step="5" value="75" oninput="updateThreshold(this.value)" class="w-24 accent-[var(--primary)] cursor-pointer" />
-        <span id="thresholdVal" class="font-mono font-semibold text-[var(--foreground)] tabular-nums">75</span>
-      </div>
-    </nav>
+    <!-- Channel Pill Switcher + Threshold -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" id="channelTabs"></div>
 
-    <!-- Step 2: Focused 2-Column Workspace (Low Cognitive Load) -->
+      <div class="glass-soft rounded-xl px-3.5 py-1.5 flex items-center gap-2.5 text-xs text-zinc-400">
+        <span>Intent Cutoff</span>
+        <input id="thresholdSlider" type="range" min="50" max="90" step="5" value="75" oninput="updateThreshold(this.value)" class="w-20 accent-[#F5C451] cursor-pointer" />
+        <span id="thresholdVal" class="font-mono font-semibold text-[#F5C451] tabular-nums">75</span>
+      </div>
+    </div>
+
+    <!-- Focused 2-Column Chat-Native Stage -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-      <!-- Left (5 cols): Incoming Enquiries for the Selected Channel Only -->
-      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col gap-4">
-        <div class="border-b border-[var(--card-border)] pb-3 flex items-start justify-between gap-2">
+      <!-- Left (5 cols): Social Feed Stream -->
+      <div class="lg:col-span-5 glass rounded-2xl p-4 md:p-5 flex flex-col gap-3.5">
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/10">
           <div>
-            <h2 id="activeChannelTitle" class="text-base font-semibold"></h2>
-            <p id="activeChannelRule" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+            <h2 id="activeChannelTitle" class="text-sm font-semibold text-white"></h2>
+            <p id="activeChannelRule" class="text-[11px] text-zinc-400 mt-0.5"></p>
           </div>
-          <span id="activeChannelCount" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--card-border)] tabular-nums"></span>
+          <span id="activeChannelCount" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/5 text-zinc-300 border border-white/10 tabular-nums shrink-0"></span>
         </div>
 
-        <div id="enquiryList" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
-          <!-- Populated by JS -->
-        </div>
+        <div id="enquiryList" class="space-y-2 max-h-[440px] overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- Right (7 cols): Clear Side-by-Side Response & Action View -->
-      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 flex flex-col justify-between gap-5">
-        <div id="detailPanel" class="space-y-4">
-          <!-- Populated by JS -->
-        </div>
+      <!-- Right (7 cols): Realistic Chat-Bubble Thread & Action Bar -->
+      <div class="lg:col-span-7 glass rounded-2xl p-4 md:p-5 flex flex-col justify-between gap-4">
+        <div id="detailPanel" class="space-y-4"></div>
 
-        <!-- Live Custom Message Tester -->
-        <div class="border-t border-[var(--card-border)] pt-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold">Test a Real Customer Question on This Channel</span>
-            <div class="flex gap-1.5 text-xs">
-              <button onclick="fillQuick('8 grams thalichain iruka mam?')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">8g Thalichain</button>
-              <button onclick="fillQuick('Today gold rate price mam?')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Gold Rate</button>
+        <!-- Live Test Bar -->
+        <div class="pt-3.5 border-t border-white/10 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-medium text-zinc-400">Try a live customer message on this channel</span>
+            <div class="flex gap-1.5 text-[11px]">
+              <button onclick="fillQuick('8 grams thalichain iruka mam?')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition cursor-pointer">8g Thalichain</button>
+              <button onclick="fillQuick('Today gold rate price mam?')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 transition cursor-pointer">Gold Rate</button>
             </div>
           </div>
           <div class="flex gap-2">
-            <input id="customMsgInput" type="text" placeholder="Type any jewellery enquiry (e.g. 6 pawn haram collections or shop address?)..." class="flex-1 bg-[var(--background)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[var(--primary)]" onkeydown="if(event.key==='Enter') testCustom()" />
-            <button onclick="testCustom()" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition cursor-pointer">
-              Test
+            <input id="customMsgInput" type="text" placeholder="Ask about 6 pawn haram, diamond stud, or shop address..." class="flex-1 bg-zinc-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#F5C451]" onkeydown="if(event.key==='Enter') testCustom()" />
+            <button onclick="testCustom()" class="px-4 py-2.5 rounded-xl bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-200 transition cursor-pointer">
+              Send
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Step 3: Unified High-Intent Follow-Up Queue (Across All Channels) -->
-    <section class="bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+    <!-- Bottom Bento Strip: Hot Leads Across All Channels -->
+    <section class="glass rounded-2xl p-4 md:p-5 space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
         <div>
-          <h2 class="text-sm font-semibold">Unified High-Intent Follow-Up Queue (All Channels Combined)</h2>
-          <p id="queueSubtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+          <h2 class="text-sm font-semibold text-white">Priority Buyers Captured (All Channels)</h2>
+          <p id="queueSubtitle" class="text-xs text-zinc-400 mt-0.5"></p>
         </div>
         <span id="queuePill" class="text-xs px-3 py-1 rounded-full font-medium"></span>
       </div>
-      <div id="priorityQueue" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <!-- Populated by JS -->
-      </div>
+      <div id="priorityQueue" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
     </section>
 
   </div>
@@ -147,144 +167,145 @@
       whatsapp: {
         id: 'whatsapp',
         label: 'WhatsApp',
+        short: 'WA',
+        dot: '#34D399',
         rule: 'Real-Time Webhook (0s) • 24h free-form service window',
         howDetected: 'WhatsApp Cloud API Webhook'
       },
       instagram: {
         id: 'instagram',
-        label: 'Instagram (Live / Reels / DM)',
-        rule: 'IG Graph API Webhook (0s) • 1 Private DM per comment + WhatsApp number capture',
+        label: 'Instagram Live & DM',
+        short: 'IG',
+        dot: '#F472B6',
+        rule: 'IG Graph Webhook (0s) • 1 Private DM per comment + WhatsApp capture',
         howDetected: 'Instagram Comment & DM Webhook'
       },
       youtube: {
         id: 'youtube',
-        label: 'YouTube (Live / Comments)',
-        rule: 'Channel Poll (liveChatMessages / commentThreads) • No native DM → redirects to WhatsApp 9042716916',
+        label: 'YouTube Live & Comments',
+        short: 'YT',
+        dot: '#FB7185',
+        rule: 'Channel Poll (liveChat / comments) • Redirects to WhatsApp 9042716916',
         howDetected: 'YouTube Data API v3 Channel Poll'
       },
       facebook: {
         id: 'facebook',
-        label: 'Facebook (Comments / DM)',
-        rule: 'FB Graph API Webhook (0s) • 24h Messenger window + Private DM on comments',
+        label: 'Facebook Page & DM',
+        short: 'FB',
+        dot: '#60A5FA',
+        rule: 'FB Graph Webhook (0s) • 24h Messenger window + Comment DM',
         howDetected: 'Facebook Page Webhook'
       }
     };
 
     let state = {
       activeChannel: 'whatsapp',
-      mode: 'intent', // 'fifo' | 'intent'
+      mode: 'intent',
       threshold: 75,
       selectedId: 'w2',
       enquiries: [
-        // WhatsApp (Real KJS Jewellers questions & replies)
         {
-          id: 'w1', channel: 'whatsapp', customer: 'Customer #1', time: '11:30',
+          id: 'w1', channel: 'whatsapp', customer: 'Walk-in Enquiry', initials: 'WE', time: '11:30',
           question: 'Today gold rate price mam?',
-          category: 'FAQ / Auto-Resolved', score: 25,
+          score: 25,
           reply: 'Hi Good morning mam. Today 1 gram gold rate is ₹12,695.',
           why: 'Routine daily rate check — answered in 0s automatically so staff stay free.'
         },
         {
-          id: 'w2', channel: 'whatsapp', customer: 'Engagement Buyer', time: '11:31',
+          id: 'w2', channel: 'whatsapp', customer: 'Engagement Buyer', initials: 'EB', time: '11:31',
           question: '8 Grams thalichain iruka mam?',
-          category: 'High-Intent Buyer', score: 92,
+          score: 92,
           reply: 'Yes available mam. This is Vanitha from KJS Jewellers — may I know your name and place?',
           why: 'Specific 8g product inquiry — acknowledged immediately & queued for KJS sales follow-up.'
         },
         {
-          id: 'w3', channel: 'whatsapp', customer: 'Haram Buyer', time: '11:32',
+          id: 'w3', channel: 'whatsapp', customer: 'Haram Buyer', initials: 'HB', time: '11:32',
           question: '6 to 7 pawn range haram collections please send me',
-          category: 'High-Intent Buyer', score: 95,
+          score: 95,
           reply: 'Okay mam, I will check and send you the available 6–7 pawn haram collections mam.',
           why: 'High-value 6–7 pawn haram inquiry — escalated to top of Priority Queue.'
         },
         {
-          id: 'w4', channel: 'whatsapp', customer: 'Scheme Enquiry', time: '11:33',
+          id: 'w4', channel: 'whatsapp', customer: 'Bangalore Scheme', initials: 'BS', time: '11:33',
           question: 'For the scheme starting shall we have to visit the branch or in website is possible? Because we are in Bangalore.',
-          category: 'High-Intent Buyer', score: 86,
+          score: 86,
           reply: 'No issues mam, you can start the monthly gold/diamond savings scheme online itself.',
-          why: 'Outstation (Bangalore) customer ready to join savings scheme — captured for onboarding.'
+          why: 'Outstation customer ready to join savings scheme — captured for onboarding.'
         },
         {
-          id: 'w5', channel: 'whatsapp', customer: 'Walk-in / FAQ', time: '11:34',
+          id: 'w5', channel: 'whatsapp', customer: 'Address Check', initials: 'AC', time: '11:34',
           question: 'May I know the shop Address?',
-          category: 'FAQ / Auto-Resolved', score: 18,
+          score: 18,
           reply: 'New Bus Stand, Swarnapuri showroom in Salem - 4.',
           why: 'Standard address query — resolved automatically in 0s.'
         },
         {
-          id: 'w6', channel: 'whatsapp', customer: 'Job Seeker', time: '11:35',
+          id: 'w6', channel: 'whatsapp', customer: 'Job Seeker', initials: 'JS', time: '11:35',
           question: 'Any job vacancy iruka sir?',
-          category: 'Non-Lead (HR)', score: 10,
-          reply: 'Yes, thanks for your interest. You can attend the interview (11 AM – 4 PM) with your updated resume & passport photo at KJS Jewellers Pvt Ltd, Swarnapuri, Salem - 4.',
-          why: 'HR/job enquiry — answered politely with interview details without cluttering sales queue.'
+          score: 10,
+          reply: 'Yes, thanks for your interest. Attend interview (11 AM – 4 PM) with updated resume & passport photo at KJS Jewellers Pvt Ltd, Swarnapuri, Salem - 4.',
+          why: 'HR/job enquiry — answered politely without cluttering the sales queue.'
         },
-
-        // Instagram (Real KJS Jewellers Comments & DM)
         {
-          id: 'i1', channel: 'instagram', customer: '@reel_viewer_01', time: '11:31',
+          id: 'i1', channel: 'instagram', customer: '@reel_viewer_01', initials: 'RV', time: '11:31',
           question: '1 gram chains available? Weight & wastage evlo?',
-          category: 'High-Intent Buyer', score: 88,
+          score: 88,
           reply: 'Public Comment: "Yes available, kindly check your DM." → Private DM: "Hi, this is Tharani from KJS Jewellery. Can I get your WhatsApp number so I can send product details & clear photos?"',
           why: 'IG allows 1 Private DM per comment — captures WhatsApp number before comment gets buried.'
         },
         {
-          id: 'i2', channel: 'instagram', customer: '@diamond_buyer', time: '11:32',
+          id: 'i2', channel: 'instagram', customer: '@diamond_buyer', initials: 'DB', time: '11:32',
           question: 'Give details about your diamond second stud — send it through Instagram.',
-          category: 'High-Intent Buyer', score: 91,
+          score: 91,
           reply: 'Sure mam. Instagram may reduce the image quality, so for better clarity could you please share your WhatsApp number? I\'ll send the images there and won\'t disturb you with calls, mam.',
           why: 'High-intent diamond stud buyer — smoothly transitions from IG DM to WhatsApp for HD photos.'
         },
         {
-          id: 'i3', channel: 'instagram', customer: '@silver_shopper', time: '11:33',
+          id: 'i3', channel: 'instagram', customer: '@silver_shopper', initials: 'SS', time: '11:33',
           question: 'Silver gold plated necklace and thalikodi available!',
-          category: 'High-Intent Buyer', score: 84,
+          score: 84,
           reply: 'Hi yes available mam/sir. This is Tharani from KJS Jewellery — can I get your WhatsApp number so I can send the product details?',
           why: 'Product availability check during Live/Reel — logged in Post-Live Queue.'
         },
         {
-          id: 'i4', channel: 'instagram', customer: '@local_visitor', time: '11:34',
+          id: 'i4', channel: 'instagram', customer: '@local_visitor', initials: 'LV', time: '11:34',
           question: 'Shop address please',
-          category: 'FAQ / Auto-Resolved', score: 15,
+          score: 15,
           reply: 'Our shop is located in Tamil Nadu, Salem, New Bus Stand, Swarnapuri.',
           why: 'Basic address comment — answered instantly without manual effort.'
         },
-
-        // YouTube (Real KJS Jewellers Live / Video Comments)
         {
-          id: 'y1', channel: 'youtube', customer: 'Suresh R. (YT Live)', time: '11:31',
+          id: 'y1', channel: 'youtube', customer: 'Suresh R. (YT Live)', initials: 'SR', time: '11:31',
           question: 'Weight, price details and scheme details for this necklace?',
-          category: 'High-Intent Buyer', score: 89,
+          score: 89,
           reply: 'Hello mam/sir. Thank you for your interest in our product. Can you please connect with us on WhatsApp at 9042716916 for required details?',
           why: 'YouTube has no native DM inbox — posts compliant public reply with KJS WhatsApp (9042716916) handoff & logs lead.'
         },
         {
-          id: 'y2', channel: 'youtube', customer: 'Priya V.', time: '11:33',
+          id: 'y2', channel: 'youtube', customer: 'Priya V.', initials: 'PV', time: '11:33',
           question: 'Please show a video of the next bridal haram product.',
-          category: 'High-Intent Buyer', score: 80,
+          score: 80,
           reply: 'Sure mam. Thank you for your interest in our product. Can you please connect with us on WhatsApp at 9042716916 for required details?',
           why: 'Product video request — captured so KJS team can share video directly on WhatsApp.'
         },
         {
-          id: 'y3', channel: 'youtube', customer: 'Arun K.', time: '11:34',
+          id: 'y3', channel: 'youtube', customer: 'Arun K.', initials: 'AK', time: '11:34',
           question: 'Location?',
-          category: 'FAQ / Auto-Resolved', score: 20,
+          score: 20,
           reply: 'Our showroom is at New Bus Stand, Swarnapuri, Salem - 4, Tamil Nadu.',
           why: 'Basic location query — answered immediately.'
         },
-
-        // Facebook
         {
-          id: 'f1', channel: 'facebook', customer: 'Anitha M.', time: '11:32',
+          id: 'f1', channel: 'facebook', customer: 'Anitha M.', initials: 'AM', time: '11:32',
           question: 'EMI option available? Can you send the catalogue?',
-          category: 'High-Intent Buyer', score: 85,
+          score: 85,
           reply: 'Hi, no EMI sir/mam, but Gold Savings Scheme is available. This is Tharani from KJS Jewellers — kindly share your WhatsApp number so I can send the catalogue.',
           why: 'Catalogue + payment query — converted into a WhatsApp lead.'
         },
         {
-          id: 'f2', channel: 'facebook', customer: 'Karthik S.', time: '11:34',
+          id: 'f2', channel: 'facebook', customer: 'Karthik S.', initials: 'KS', time: '11:34',
           question: 'Is it 22kt gold with 916?',
-          category: 'FAQ / Auto-Resolved', score: 30,
+          score: 30,
           reply: 'Yes, ma\'am. It\'s 22KT gold with 916 HUID hallmark available.',
           why: 'Standard purity verification — auto-answered in 0s.'
         }
@@ -361,14 +382,14 @@
       const item = {
         id: 'custom_' + Date.now(),
         channel: ch,
-        customer: 'Live Test Customer',
+        customer: 'Live Test Buyer',
+        initials: 'LT',
         time: new Date().toTimeString().slice(0, 5),
         question: q,
-        category: isHigh ? 'High-Intent Buyer' : 'FAQ / Auto-Resolved',
         score,
         reply,
         why: isHigh
-          ? 'Detected buying/product intent — captured into Priority Queue with KJS handoff.'
+          ? 'Detected buying intent — captured into Priority Queue with KJS handoff.'
           : 'Routine FAQ — answered automatically in 0s.',
         takeover: false
       };
@@ -378,7 +399,6 @@
       render();
     }
 
-    // Auto-Demo Tour
     let tourTimer = null;
     let tourStep = 0;
 
@@ -391,7 +411,7 @@
       if (tourTimer) clearInterval(tourTimer);
       tourTimer = null;
       document.getElementById('tourBanner').classList.add('hidden');
-      document.getElementById('btnAutoTour').textContent = '▶ Run Auto-Demo Tour';
+      document.getElementById('btnAutoTour').textContent = '▶ Auto-Demo Tour';
     }
 
     function runTourStage(step) {
@@ -401,25 +421,25 @@
 
       if (step === 0) {
         badge.textContent = 'Step 1/4 • Before (FIFO)';
-        text.textContent = 'In First-Come, First-Served mode, staff answer gold rate & address questions while high-intent 6–7 pawn haram & Live buyers wait or get lost.';
+        text.textContent = 'First-Come, First-Served buries high-intent 6–7 pawn haram & Live buyers behind gold-rate questions.';
         state.mode = 'fifo';
         state.activeChannel = 'whatsapp';
         state.selectedId = 'w3';
       } else if (step === 1) {
-        badge.textContent = 'Step 2/4 • Instagram Live & Reels';
-        text.textContent = 'On Instagram, AI replies to comments in 0s with a Private DM and asks for the customer\'s WhatsApp number for clear jewellery photos.';
+        badge.textContent = 'Step 2/4 • IG Live & DM';
+        text.textContent = 'On Instagram, AI sends a Private DM in 0s and asks for the buyer\'s WhatsApp number for HD jewellery photos.';
         state.mode = 'intent';
         state.activeChannel = 'instagram';
         state.selectedId = 'i2';
       } else if (step === 2) {
-        badge.textContent = 'Step 3/4 • YouTube Live & Comments';
-        text.textContent = 'YouTube has no native DM inbox — AI polls the channel, replies publicly with KJS WhatsApp (9042716916), and logs the buyer below.';
+        badge.textContent = 'Step 3/4 • YT Live Poll';
+        text.textContent = 'YouTube has no DM inbox — AI polls the channel, replies publicly with WhatsApp 9042716916, and saves the lead.';
         state.mode = 'intent';
         state.activeChannel = 'youtube';
         state.selectedId = 'y1';
       } else if (step === 3) {
         badge.textContent = 'Step 4/4 • Human Takeover';
-        text.textContent = 'When Vanitha or Tharani clicks "Human Takeover" on a hot lead, AI pauses immediately so your team closes the sale cleanly.';
+        text.textContent = 'One click on "Human Takeover" pauses AI immediately so Vanitha or Tharani closes the deal personally.';
         state.mode = 'intent';
         state.activeChannel = 'whatsapp';
         const hot = state.enquiries.find(e => e.id === 'w2');
@@ -441,130 +461,156 @@
     function render() {
       const isIntent = state.mode === 'intent';
 
-      // Mode buttons
-      document.getElementById('btnModeFifo').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${!isIntent ? 'bg-[var(--error)] text-white' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
-      document.getElementById('btnModeIntent').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${isIntent ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      document.getElementById('btnModeFifo').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${!isIntent ? 'bg-rose-500 text-white' : 'text-zinc-400 hover:text-white'}`;
+      document.getElementById('btnModeIntent').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${isIntent ? 'bg-white text-zinc-950 font-semibold' : 'text-zinc-400 hover:text-white'}`;
 
-      // Channel Tabs
-      const tabsEl = document.getElementById('channelTabs');
-      tabsEl.innerHTML = Object.values(CHANNELS).map(ch => {
+      // Channel Pills
+      document.getElementById('channelTabs').innerHTML = Object.values(CHANNELS).map(ch => {
         const items = state.enquiries.filter(e => e.channel === ch.id);
         const highCount = items.filter(e => e.score >= state.threshold).length;
         const active = state.activeChannel === ch.id;
         return `
-          <button onclick="selectChannel('${ch.id}')" class="px-4 py-2 rounded-xl text-xs font-medium border transition cursor-pointer flex items-center gap-2 ${active ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--card-border)] hover:border-[var(--primary)]'}">
+          <button onclick="selectChannel('${ch.id}')" class="px-3.5 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center gap-2 ${active ? 'bg-white text-zinc-950 font-semibold shadow-lg shadow-white/10' : 'glass-soft text-zinc-300 hover:bg-white/5'}">
+            <span class="w-2 h-2 rounded-full" style="background:${ch.dot}"></span>
             <span>${ch.label}</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[11px] tabular-nums ${active ? 'bg-white/20 text-white' : 'bg-[var(--background)] text-[var(--warning)]'}">${highCount} hot</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums ${active ? 'bg-zinc-900 text-[#F5C451]' : 'bg-white/5 text-[#F5C451]'}">${highCount} hot</span>
           </button>
         `;
       }).join('');
 
-      // Active Channel List
       const ch = CHANNELS[state.activeChannel];
       const list = state.enquiries.filter(e => e.channel === state.activeChannel);
       document.getElementById('activeChannelTitle').textContent = ch.label;
       document.getElementById('activeChannelRule').textContent = ch.rule;
-      document.getElementById('activeChannelCount').textContent = `${list.length} enquiries`;
+      document.getElementById('activeChannelCount').textContent = `${list.length} items`;
 
-      const listEl = document.getElementById('enquiryList');
-      listEl.innerHTML = list.map(e => {
+      // Social Feed Cards
+      document.getElementById('enquiryList').innerHTML = list.map(e => {
         const isHigh = e.score >= state.threshold;
         const selected = state.selectedId === e.id;
-        let badge = '';
+        const barColor = !isIntent
+          ? (isHigh ? 'bg-rose-400' : 'bg-zinc-500')
+          : (e.takeover ? 'bg-rose-400' : (isHigh ? 'bg-[#F5C451]' : 'bg-emerald-400'));
+
+        let statusText = '';
         if (!isIntent) {
-          badge = isHigh
-            ? `<span class="px-2 py-0.5 rounded text-xs bg-[var(--error)]/15 text-[var(--error)]">Buried in Queue</span>`
-            : `<span class="px-2 py-0.5 rounded text-xs bg-[var(--background)] text-[var(--muted-foreground)]">Manual Reply</span>`;
+          statusText = isHigh
+            ? `<span class="text-[11px] font-medium text-rose-400">At Risk • Buried</span>`
+            : `<span class="text-[11px] text-zinc-500">Manual Reply</span>`;
         } else if (e.takeover) {
-          badge = `<span class="px-2 py-0.5 rounded text-xs bg-[var(--error)]/15 text-[var(--error)]">AI PAUSED • Human</span>`;
+          statusText = `<span class="text-[11px] font-medium text-rose-400">AI Paused • Human</span>`;
         } else if (isHigh) {
-          badge = `<span class="px-2 py-0.5 rounded text-xs bg-[var(--warning)]/15 text-[var(--warning)]">High-Intent (${e.score})</span>`;
+          statusText = `<span class="text-[11px] font-medium text-[#F5C451]">High Intent • ${e.score}%</span>`;
         } else {
-          badge = `<span class="px-2 py-0.5 rounded text-xs bg-[var(--success)]/15 text-[var(--success)]">Auto-FAQ (${e.score})</span>`;
+          statusText = `<span class="text-[11px] font-medium text-emerald-400">Auto-FAQ • 0s</span>`;
         }
 
         return `
-          <div onclick="selectEnquiry('${e.id}')" class="p-3.5 rounded-xl border ${selected ? 'border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'border-[var(--card-border)]'} bg-[var(--background)] space-y-2 cursor-pointer hover:border-[var(--primary)] transition">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold">${e.customer}</span>
-              <span class="text-[var(--muted-foreground)] tabular-nums">${e.time}</span>
+          <div onclick="selectEnquiry('${e.id}')" class="p-3.5 rounded-xl transition cursor-pointer ${selected ? 'bg-white/[0.08] border border-[#F5C451]/60' : 'bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.05]'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-[11px] font-semibold text-zinc-200 shrink-0">${e.initials}</div>
+                <span class="text-xs font-semibold text-white truncate">${e.customer}</span>
+              </div>
+              ${statusText}
             </div>
-            <p class="text-xs leading-relaxed">"${e.question}"</p>
-            <div>${badge}</div>
+            <p class="text-xs text-zinc-300 mt-2 leading-relaxed line-clamp-2">"${e.question}"</p>
+            <div class="mt-2.5 h-1 w-full rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all" style="width:${e.score}%"></div>
+            </div>
           </div>
         `;
       }).join('');
 
-      // Detail Panel
+      // Chat-Bubble Detail Panel
       const sel = state.enquiries.find(e => e.id === state.selectedId) || list[0];
       if (sel) {
         const isHigh = sel.score >= state.threshold;
         const selCh = CHANNELS[sel.channel];
         document.getElementById('detailPanel').innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
-            <div>
-              <div class="text-xs text-[var(--muted-foreground)]">${selCh.howDetected}</div>
-              <div class="text-base font-semibold">${sel.customer}</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-semibold text-white">${sel.initials}</div>
+              <div>
+                <div class="text-sm font-semibold text-white">${sel.customer}</div>
+                <div class="text-[11px] text-zinc-400">${selCh.howDetected} • ${sel.time}</div>
+              </div>
             </div>
             <div class="flex items-center gap-2">
-              <span class="px-3 py-1 rounded-lg font-mono text-xs font-semibold ${isHigh ? 'bg-[var(--warning)]/15 text-[var(--warning)]' : 'bg-[var(--success)]/15 text-[var(--success)]'}">
-                Intent Score: ${sel.score}/100
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold ${isHigh ? 'bg-[#F5C451]/15 text-[#F5C451] border border-[#F5C451]/30' : 'bg-emerald-400/15 text-emerald-300 border border-emerald-400/30'}">
+                Intent ${sel.score}/100
               </span>
               ${isIntent && isHigh ? `
-                <button onclick="toggleTakeover('${sel.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition ${sel.takeover ? 'bg-[var(--error)] text-white' : 'bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)]'}">
-                  ${sel.takeover ? 'AI PAUSED (Takeover Active)' : 'Human Takeover'}
+                <button onclick="toggleTakeover('${sel.id}')" class="px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer transition ${sel.takeover ? 'bg-rose-500 text-white' : 'bg-white/5 border border-white/15 text-zinc-200 hover:bg-white/10'}">
+                  ${sel.takeover ? 'AI Paused • Resume AI' : 'Human Takeover'}
                 </button>
               ` : ''}
             </div>
           </div>
 
-          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
-            <div class="text-xs text-[var(--muted-foreground)]">Customer Asked:</div>
-            <div class="text-sm font-medium">"${sel.question}"</div>
+          <!-- Chat Thread Mockup -->
+          <div class="space-y-3.5 py-1">
+            <!-- Incoming Customer Bubble -->
+            <div class="flex items-end gap-2 max-w-[85%]">
+              <div class="px-4 py-3 rounded-2xl rounded-bl-sm bg-zinc-800/90 border border-white/10 text-xs md:text-sm text-zinc-100 leading-relaxed">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-400 mb-1">${sel.customer}</div>
+                "${sel.question}"
+              </div>
+            </div>
+
+            <!-- Outgoing KJS Bubble -->
+            <div class="flex justify-end">
+              <div class="max-w-[88%] px-4 py-3 rounded-2xl rounded-br-sm text-xs md:text-sm leading-relaxed ${
+                !isIntent
+                  ? 'bg-rose-500/10 border border-rose-500/30 text-rose-200'
+                  : (sel.takeover
+                      ? 'bg-rose-500/15 border border-rose-500/35 text-rose-100'
+                      : 'bg-gradient-to-br from-[#F5C451]/20 to-[#F5C451]/5 border border-[#F5C451]/35 text-zinc-100')
+              }">
+                <div class="flex items-center justify-between gap-4 text-[10px] uppercase tracking-wider mb-1 ${!isIntent || sel.takeover ? 'text-rose-300' : 'text-[#F5C451]'}">
+                  <span>${!isIntent ? 'FIFO Reality (No Auto-Triage)' : (sel.takeover ? 'Live Agent Active (AI Paused)' : 'KJS AI Auto-Reply • 0s')}</span>
+                  <span class="font-mono">${isIntent && !sel.takeover ? '✓✓ Sent' : ''}</span>
+                </div>
+                ${!isIntent
+                  ? (isHigh ? 'Waiting behind routine gold-rate & address questions — high risk of getting lost after Live ends.' : 'Staff manually types this basic reply, slowing down response to serious buyers.')
+                  : (sel.takeover ? 'AI is paused. Vanitha / Tharani is replying directly with live weight, wastage, and scheme details.' : `"${sel.reply}"`)}
+              </div>
+            </div>
           </div>
 
-          <div class="p-4 rounded-xl border ${!isIntent ? 'border-[var(--error)]/40 bg-[var(--error)]/5' : (sel.takeover ? 'border-[var(--error)]/50 bg-[var(--error)]/10' : 'border-[var(--primary)]/40 bg-[var(--primary)]/10')} space-y-2">
-            <div class="text-xs font-semibold ${!isIntent ? 'text-[var(--error)]' : 'text-[var(--foreground)]'}">
-              ${!isIntent ? 'Before (First-Come, First-Served):' : (sel.takeover ? 'Human Agent Active (AI Paused):' : 'KJS Automated Reply (0s):')}
-            </div>
-            <div class="text-sm leading-relaxed">
-              ${!isIntent
-                ? (isHigh ? 'Waiting behind basic gold-rate & address questions — high risk of getting missed during Live.' : 'Staff manually types this basic reply, losing time for serious buyers.')
-                : (sel.takeover ? 'AI is paused. Vanitha / Tharani replies directly with live weight, wastage, and scheme details.' : `"${sel.reply}"`)}
-            </div>
-            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]/60">
-              ${sel.why}
-            </div>
+          <!-- Why Caption -->
+          <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-[11px] text-zinc-400">
+            <span class="text-zinc-200 font-medium">Why:</span> ${sel.why}
           </div>
         `;
       }
 
-      // Unified High-Intent Queue
+      // Bento Hot Leads Strip
       const highAll = state.enquiries.filter(e => e.score >= state.threshold).sort((a, b) => b.score - a.score);
       const queueEl = document.getElementById('priorityQueue');
       const queuePill = document.getElementById('queuePill');
 
       if (!isIntent) {
-        document.getElementById('queueSubtitle').textContent = 'In First-Come, First-Served mode, there is NO unified priority list — leads stay buried inside each app.';
-        queuePill.textContent = `${highAll.length} Leads At Risk`;
-        queuePill.className = 'text-xs px-3 py-1 rounded-full font-medium bg-[var(--error)]/15 text-[var(--error)]';
-        queueEl.innerHTML = `<div class="md:col-span-2 p-4 rounded-xl border border-dashed border-[var(--error)]/40 text-xs text-[var(--muted-foreground)] text-center">Switch to <strong>After: High-Intent AI Triage</strong> to see all ${highAll.length} serious jewellery buyers isolated cleanly here.</div>`;
+        document.getElementById('queueSubtitle').textContent = 'No central queue in FIFO mode — serious buyers remain buried inside each platform.';
+        queuePill.textContent = `${highAll.length} Buyers At Risk`;
+        queuePill.className = 'text-xs px-3 py-1 rounded-full font-medium bg-rose-500/15 text-rose-300 border border-rose-500/25';
+        queueEl.innerHTML = `<div class="md:col-span-2 xl:col-span-3 p-5 rounded-xl border border-dashed border-rose-500/30 text-xs text-zinc-400 text-center">Switch to <strong class="text-white">After: AI Triage</strong> to isolate all ${highAll.length} high-intent jewellery buyers here.</div>`;
       } else {
-        document.getElementById('queueSubtitle').textContent = 'Every serious jewellery buyer across WhatsApp, Instagram, YouTube & Facebook lands here — zero missed enquiries.';
-        queuePill.textContent = `${highAll.length} Priority Buyers Captured`;
-        queuePill.className = 'text-xs px-3 py-1 rounded-full font-medium bg-[var(--warning)]/15 text-[var(--warning)]';
+        document.getElementById('queueSubtitle').textContent = 'Every serious jewellery buyer across WhatsApp, Instagram, YouTube & Facebook — ready for Vanitha / Tharani.';
+        queuePill.textContent = `${highAll.length} Captured`;
+        queuePill.className = 'text-xs px-3 py-1 rounded-full font-medium bg-[#F5C451]/15 text-[#F5C451] border border-[#F5C451]/30';
         queueEl.innerHTML = highAll.map(e => `
-          <div onclick="state.activeChannel='${e.channel}'; state.selectedId='${e.id}'; render();" class="p-3.5 rounded-xl border ${e.takeover ? 'border-[var(--error)]/50' : 'border-[var(--warning)]/40'} bg-[var(--background)] flex items-center justify-between gap-3 cursor-pointer hover:border-[var(--primary)] transition">
+          <div onclick="state.activeChannel='${e.channel}'; state.selectedId='${e.id}'; render();" class="p-3.5 rounded-xl bg-white/[0.02] border ${e.takeover ? 'border-rose-500/40' : 'border-white/10 hover:border-[#F5C451]/50'} flex items-center justify-between gap-3 cursor-pointer transition">
             <div class="min-w-0 space-y-1">
               <div class="flex items-center gap-2 text-xs">
-                <span class="font-semibold">${e.customer}</span>
-                <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)]">${CHANNELS[e.channel].label.split(' ')[0]}</span>
-                <span class="font-mono font-semibold text-[var(--warning)]">Score ${e.score}</span>
+                <span class="font-semibold text-white truncate">${e.customer}</span>
+                <span class="px-1.5 py-0.5 rounded bg-white/5 text-[10px] font-mono text-zinc-300">${CHANNELS[e.channel].short}</span>
+                <span class="font-mono text-[11px] font-semibold text-[#F5C451]">${e.score}%</span>
               </div>
-              <p class="text-xs truncate text-[var(--muted-foreground)]">"${e.question}"</p>
+              <p class="text-[11px] truncate text-zinc-400">"${e.question}"</p>
             </div>
-            <button onclick="event.stopPropagation(); toggleTakeover('${e.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 cursor-pointer ${e.takeover ? 'bg-[var(--error)] text-white' : 'bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)]'}">
-              ${e.takeover ? 'AI PAUSED' : 'Takeover'}
+            <button onclick="event.stopPropagation(); toggleTakeover('${e.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium shrink-0 cursor-pointer transition ${e.takeover ? 'bg-rose-500 text-white' : 'bg-white/5 border border-white/10 text-zinc-200 hover:bg-white/10'}">
+              ${e.takeover ? 'Paused' : 'Takeover'}
             </button>
           </div>
         `).join('');
